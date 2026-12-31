@@ -278,12 +278,18 @@ export function normalizeScenarios(scenarios: any[], bootstrap: any): any[] {
   })));
 }
 
-/* Real 2026$ vs. nominal: one rule for every number tied to a projection
+/* First projected year; "today's dollars" are this year's dollars. */
+export function planStartYear(profile: any): number {
+  return Number(profile?.planStartYear ?? profile?.baseYear ?? 2026);
+}
+
+/* Real vs. nominal: one rule for every number tied to a projection
    year. Real = the year's amount x realDollarFactor (today's dollars); nominal
    = that year's own dollars. Lifetime totals swap to metrics.real. Values you
    type in today's dollars (Finances, household, salary, OHA) need no change. */
 export function useDollars() {
-  const { realDollars } = useAppState();
+  const { realDollars, profile } = useAppState();
+  const year = planStartYear(profile);
   const factor = (row: any) => (realDollars ? Number(row?.realDollarFactor ?? 1) || 1 : 1);
   return {
     real: realDollars,
@@ -294,8 +300,9 @@ export function useDollars() {
       const realValue = entry?.metrics?.real?.[key];
       return realDollars && typeof realValue === "number" ? realValue : entry?.metrics?.[key];
     },
-    unit: realDollars ? "real 2026$" : "nominal",
-    unitLong: realDollars ? "today's dollars (2026)" : "each year's own dollars (nominal)",
+    year,
+    unit: realDollars ? `real ${year}$` : "nominal",
+    unitLong: realDollars ? `today's dollars (${year})` : "each year's own dollars (nominal)",
   };
 }
 
@@ -314,8 +321,16 @@ export function usePathColor(): (id: string) => string {
    predate it get the default timeline once — single until 2034, then one
    dependent — which the user can move or remove in Household. */
 export const DEFAULT_DEPENDENTS_FROM = 2034;
-export function normalizeProfile(profile: any): any {
-  if (!profile || profile.householdTimelineSeeded) return profile;
+export function normalizeProfile(saved: any, bootstrap: any): any {
+  if (!saved) return saved;
+  /* Profile v5: the plan starts in planStartYear (balances and contributions
+     begin there; earlier years are history). The old demo age moves with it. */
+  const defaults = bootstrap?.plannerProfile;
+  const profile =
+    saved.planStartYear || !defaults?.planStartYear
+      ? saved
+      : { ...saved, planStartYear: defaults.planStartYear, startAge: saved.startAge === 36 ? defaults.startAge : saved.startAge };
+  if (profile.householdTimelineSeeded) return profile;
   const household: any[] = Array.isArray(profile.household) ? profile.household : [];
   return {
     ...profile,
@@ -484,7 +499,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       dispatch({
         type: "hydrate",
         payload: {
-          profile: normalizeProfile(seed.plannerProfile ?? defaults.plannerProfile),
+          profile: normalizeProfile(seed.plannerProfile ?? defaults.plannerProfile, bootstrap),
           scenarios: normalizeScenarios(seed.scenarios ?? defaults.scenarios, bootstrap),
           baselineId: seed.baselineId ?? defaults.baselineId,
           ...normalizeFinances(seed.manualInputs ?? defaults.manualInputs, seed.referenceOverrides ?? [], bootstrap),

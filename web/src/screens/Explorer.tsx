@@ -74,7 +74,7 @@ const COLUMN_SETS: Record<string, { key: string; label: string }[]> = {
 };
 
 /* Every numeric column is money tied to this row's year, so it follows the
-   Real 2026$ / Nominal switch via the row's factor. */
+   Real / Nominal switch via the row's factor. */
 function cell(row: any, key: string, factor: number): string {
   const value = key.split(".").reduce((acc: any, part) => acc?.[part], row);
   if (value === null || value === undefined) return "—";
@@ -167,7 +167,7 @@ export function Explorer() {
         <p>
           Every year, every number. Click a row for its full breakdown. Definitions: <strong>Net CF</strong> = total
           income − taxes − healthcare − living expenses − planned contributions to your accounts
-          (can be negative; anything positive stays in cash or goes to the brokerage, as set in Finances). <strong>Living total</strong> = all living-expense
+          (can be negative; anything positive tops up cash to your target, then goes to the brokerage). <strong>Living total</strong> = all living-expense
           categories, excluding healthcare and taxes. Amounts are in <strong>{dollars.unitLong}</strong> — switch at the top right.
         </p>
       </header>

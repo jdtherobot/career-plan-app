@@ -3,7 +3,7 @@
    year-by-year line per account, so single years are edited in the drawer. */
 
 import type { ReactNode } from "react";
-import { fmtMoney, useAppState, useDispatch } from "../state/store";
+import { fmtMoney, planStartYear, useAppState, useDispatch } from "../state/store";
 
 const SAVINGS_LINES: { account: string; label: string; line: string; phases: Phase[]; sub: string }[] = [
   { account: "tsp", label: "TSP", line: "tspContribution", phases: ["military"], sub: "From your paycheck" },
@@ -21,7 +21,7 @@ export function SavingsPlanCard({ byYear }: { byYear: (line: string, label: stri
   const plan = manualInputs?.savingsPlan ?? bootstrap?.defaults?.manualInputs?.savingsPlan;
   if (!plan) return null;
 
-  const limit = (bootstrap?.referenceDomains?.contribution_limits ?? []).find((r: any) => r.year === profile?.baseYear);
+  const limit = (bootstrap?.referenceDomains?.contribution_limits ?? []).find((r: any) => r.year === planStartYear(profile));
   const save = (next: any) => dispatch({ type: "setManualInputs", manualInputs: { ...manualInputs, savingsPlan: next } });
   const set = (account: string, phase: Phase, value: number | "max") =>
     save({ ...plan, [account]: { ...plan[account], [phase]: value } });
@@ -74,18 +74,18 @@ export function SavingsPlanCard({ byYear }: { byYear: (line: string, label: stri
       })}
       <div className="save-row">
         <h3 style={{ margin: 0 }}>Leftover cash</h3>
-        <p className="sub" style={{ margin: 0 }}>Whatever is left each year stays in cash, unless you send a share to the brokerage.</p>
+        <p className="sub" style={{ margin: 0 }}>Builds up your cash to this amount. Everything above it goes to the brokerage.</p>
         <div className="save-phases">
           <label>
-            <span>% to brokerage</span>
+            <span>Cash to keep $</span>
             <input
               type="number"
               inputMode="decimal"
               min={0}
-              max={100}
-              aria-label="Percent of leftover cash moved to brokerage"
-              value={Math.round((plan.leftoverToBrokerage ?? 0) * 100)}
-              onChange={(e) => save({ ...plan, leftoverToBrokerage: Math.min(Math.max(Number(e.target.value) || 0, 0), 100) / 100 })}
+              step={1000}
+              aria-label="Cash to keep before leftovers go to the brokerage"
+              value={plan.cashTarget ?? 0}
+              onChange={(e) => save({ ...plan, cashTarget: Math.max(Number(e.target.value) || 0, 0) })}
             />
           </label>
         </div>

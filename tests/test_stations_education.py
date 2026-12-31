@@ -19,6 +19,8 @@ def payload(stations=None, blocks=None, exit_year=2030, overrides=None, profile_
         "payGrade": "E-7", "serviceEntryYear": 2014, "serviceEntryMonth": 2,
         "dependents": False, "dutyLocationId": "beale_afb_ca",
     }
+    # These cases check the official 2026 rates, so project from the base year.
+    p["plannerProfile"]["planStartYear"] = 2026
     p["plannerProfile"].update(profile_patch or {})
     s = copy.deepcopy(p["scenarios"][1])
     s["serviceExit"] = {"type": "separation", "year": exit_year, "month": 12}

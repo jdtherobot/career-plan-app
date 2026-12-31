@@ -64,8 +64,7 @@ class SavingsPlanTest(unittest.TestCase):
 
     def test_tsp_held_to_deferral_limit(self):
         rows = run({"tsp": {"military": 4000}})["scenario_path_a"]
-        self.assertAlmostEqual(to(rows[0], "tspRoth"), 24500)
-        self.assertAlmostEqual(to(rows[1], "tspRoth"), 25500)
+        self.assertAlmostEqual(to(rows[0], "tspRoth"), 25500)
 
     def test_single_year_edit(self):
         def edit(payload):
@@ -73,12 +72,47 @@ class SavingsPlanTest(unittest.TestCase):
         rows = run(edit=edit)["scenario_path_a"]
         self.assertAlmostEqual(to(year(rows, 2028), "brokerage"), 12000)
 
-    def test_leftover_cash_is_never_lost(self):
-        for share in (0.0, 0.25, 1.0):
-            row = run({"leftoverToBrokerage": share})["scenario_path_a"][0]
-            self.assertGreater(row["netCashFlow"], 0)
-            self.assertAlmostEqual(row["positiveSurplusInvested"], row["netCashFlow"] * share, delta=0.1)
-            self.assertAlmostEqual(row["accountBalances"]["cash"], 4000 + row["netCashFlow"] * (1 - share), delta=0.1)
+    def test_cash_fills_to_target_then_brokerage(self):
+        rows = run({"cashTarget": 50000})["scenario_path_a"]
+        prior = 4000.0
+        reached = False
+        for i, row in enumerate(rows):
+            target = 50000 * 1.025 ** i
+            cash = row["accountBalances"]["cash"]
+            kept = row["savingsBreakdown"]["leftoverToCash"]
+            self.assertLessEqual(cash, target + 0.1, row["calendarYear"])
+            # Nothing is lost: every leftover dollar is kept in cash or invested.
+            self.assertAlmostEqual(kept + row["positiveSurplusInvested"], max(row["netCashFlow"], 0), delta=0.1)
+            if row["positiveSurplusInvested"] > 1:
+                self.assertAlmostEqual(cash, target, delta=0.1)
+                reached = True
+            if row["netCashFlow"] >= 0:
+                self.assertAlmostEqual(cash, prior + kept, delta=0.1)
+            prior = cash
+        self.assertTrue(reached)
+
+    def test_opening_cash_above_target_is_invested(self):
+        row = run({"cashTarget": 1000})["scenario_path_a"][0]
+        self.assertAlmostEqual(row["accountBalances"]["cash"], 1000)
+        self.assertAlmostEqual(sum(row["accountBalances"].values()), row["portfolio"], delta=0.1)
+
+    def test_plan_starts_in_2027_with_todays_balances_and_age(self):
+        for rows in run().values():
+            self.assertEqual((rows[0]["calendarYear"], rows[0]["age"]), (2027, 38))
+            self.assertEqual(rows[-1]["calendarYear"], 2076)
+            self.assertEqual(rows[0]["realDollarFactor"], 1)
+            self.assertAlmostEqual(to(rows[0], "tspRoth"), 21600)
+
+    def test_start_year_keeps_timeline_and_social_security_history(self):
+        def edit(payload):
+            payload["plannerProfile"]["planStartYear"] = 2026
+        early, late = run(edit=edit), run()
+        for sid, rows in late.items():
+            for row in rows:
+                other = year(early[sid], row["calendarYear"])
+                self.assertEqual(row["phaseLabel"], other["phaseLabel"])
+                self.assertAlmostEqual(row["incomeBreakdown"]["militaryBasePay"], other["incomeBreakdown"]["militaryBasePay"], places=2)
+                self.assertAlmostEqual(row["incomeBreakdown"]["socialSecurity"], other["incomeBreakdown"]["socialSecurity"], places=2)
 
     def test_old_assumption_rows_no_longer_drive_contributions(self):
         def edit(payload):

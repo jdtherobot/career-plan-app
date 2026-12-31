@@ -25,7 +25,7 @@ DISCLAIMER = "Planning estimate with simplified effective-rate taxes — not fin
 
 METRIC_ROWS = [
     ("finalPortfolio", "Final portfolio (nominal)"),
-    ("finalPortfolioReal", "Final portfolio (real 2026$)"),
+    ("finalPortfolioReal", "Final portfolio (today's dollars)"),
     ("totalGrossIncome", "Lifetime gross income"),
     ("totalTaxFreeIncome", "Lifetime tax-free income"),
     ("totalTaxes", "Lifetime taxes"),
@@ -165,7 +165,7 @@ def _policy_rows(payload: dict[str, Any]) -> list[tuple[str, Any, str | None]]:
     growth = _find(domains.get("investment_policies", []), "portfolio_growth_core")
     rows: list[tuple[str, Any, str | None]] = [
         ("Portfolio annual return", growth.get("annualReturnRate"), PCT_FMT),
-        ("Leftover cash moved to brokerage", resolve_savings_plan(payload.get("manualInputs"))["leftoverToBrokerage"], PCT_FMT),
+        ("Cash kept before leftovers are invested", resolve_savings_plan(payload.get("manualInputs"))["cashTarget"], MONEY_FMT),
         ("Retirement withdrawal rate", growth.get("withdrawalRate"), PCT_FMT),
     ]
     for rule_id, label in [
@@ -339,8 +339,13 @@ def _real(meta: dict[str, Any] | None) -> bool:
     return str((meta or {}).get("dollars") or "").lower() == "real"
 
 
+def _dollar_year(meta: dict[str, Any] | None) -> int:
+    """The year "today's dollars" refers to: the year the plan starts."""
+    return int((meta or {}).get("dollarYear") or 2026)
+
+
 def _basis_label(meta: dict[str, Any] | None) -> str:
-    return "today's dollars (real 2026$)" if _real(meta) else "each year's own dollars (nominal)"
+    return f"today's dollars (real {_dollar_year(meta)}$)" if _real(meta) else "each year's own dollars (nominal)"
 
 
 def _build_annual_sheet(wb, entry: dict[str, Any], meta: dict[str, Any] | None = None):
@@ -554,7 +559,7 @@ def _build_charts_sheet(wb, result: dict[str, Any], meta: dict[str, Any] | None 
     )
 
     line = LineChart()
-    line.title = "Portfolio by year (real 2026$)" if _real(meta) else "Portfolio by year (nominal)"
+    line.title = f"Portfolio by year (real {_dollar_year(meta)}$)" if _real(meta) else "Portfolio by year (nominal)"
     line.height = 12
     line.width = 30
     line.y_axis.numFmt = MONEY_FMT
@@ -571,7 +576,7 @@ def _build_charts_sheet(wb, result: dict[str, Any], meta: dict[str, Any] | None 
     # Small data block feeding the bar chart.
     base_row = 28
     ws.cell(row=base_row, column=1, value="Path")
-    ws.cell(row=base_row, column=2, value="Final portfolio (real 2026$)")
+    ws.cell(row=base_row, column=2, value=f"Final portfolio (real {_dollar_year(meta)}$)")
     for offset, entry in enumerate(scenarios, start=1):
         ws.cell(row=base_row + offset, column=1, value=entry["scenarioName"])
         _set(
@@ -580,7 +585,7 @@ def _build_charts_sheet(wb, result: dict[str, Any], meta: dict[str, Any] | None 
             fmt=MONEY_FMT,
         )
     bar = BarChart()
-    bar.title = "Final portfolio (real 2026$)"
+    bar.title = f"Final portfolio (real {_dollar_year(meta)}$)"
     bar.height = 10
     bar.width = 18
     bar.y_axis.numFmt = MONEY_FMT
@@ -603,7 +608,8 @@ def build_advisor_workbook(
     from openpyxl import Workbook
 
     payload = payload or {}
-    meta = meta or {}
+    profile = payload.get("plannerProfile") or {}
+    meta = {"dollarYear": profile.get("planStartYear") or profile.get("baseYear"), **(meta or {})}
 
     wb = Workbook()
     _build_cover_sheet(wb.active, result, payload, meta)

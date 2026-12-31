@@ -29,7 +29,7 @@ interface Props {
 }
 
 /* Sum a line over the block's years; money is converted per year (Real
-   2026$ or nominal) before summing, months are not. */
+   $ or nominal) before summing, months are not. */
 function sumLine(rows: any[], id: string, key: "value" | "months" = "value", factor: (row: any) => number = () => 1): number {
   return rows.reduce((s, r) => s + (r.lines?.[id]?.[key] ?? 0) * (key === "value" ? factor(r) : 1), 0);
 }

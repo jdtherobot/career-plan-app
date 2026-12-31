@@ -934,7 +934,7 @@ table.data.fixed-cols .th-label { display: block; overflow: hidden; text-overflo
 .path-card.drop-before::before { left: -12px; }
 .path-card.drop-after::before { right: -12px; }
 
-/* ---------- global Real 2026$ / Nominal switch (every page) ---------- */
+/* ---------- global Real / Nominal switch (every page) ---------- */
 .dollar-bar {
   position: sticky; top: calc(var(--site-header-h) + 6px); z-index: 25;
   display: flex; justify-content: flex-end; margin: -14px 0 6px;

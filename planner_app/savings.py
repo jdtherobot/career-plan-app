@@ -28,8 +28,9 @@ DEFAULT_SAVINGS_PLAN: dict[str, Any] = {
     "k401": {"work": 500.0},
     "rothIra": {"military": MAX, "work": MAX, "school": MAX},
     "brokerage": {"military": 500.0, "work": 500.0, "school": 0.0},
-    # Share of leftover cash moved to the brokerage; the rest stays in cash.
-    "leftoverToBrokerage": 0.0,
+    # Leftover cash builds up to this balance (today's dollars, rising with
+    # inflation); everything above it goes to the brokerage.
+    "cashTarget": 50000.0,
 }
 
 _PHASE_BY_ACTIVITY = {
@@ -54,9 +55,9 @@ def resolve_savings_plan(manual_inputs: dict[str, Any] | None) -> dict[str, Any]
                 plan[account][phase] = MAX
             elif isinstance(value, (int, float)) and not isinstance(value, bool):
                 plan[account][phase] = max(float(value), 0.0)
-    share = raw.get("leftoverToBrokerage")
-    if isinstance(share, (int, float)) and not isinstance(share, bool):
-        plan["leftoverToBrokerage"] = min(max(float(share), 0.0), 1.0)
+    target = raw.get("cashTarget")
+    if isinstance(target, (int, float)) and not isinstance(target, bool):
+        plan["cashTarget"] = max(float(target), 0.0)
     return plan
 
 

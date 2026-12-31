@@ -233,7 +233,7 @@ class RealDollarWorkbookTest(unittest.TestCase):
         self.assertAlmostEqual(ws.cell(row=_find_row(ws, "Lifetime taxes"), column=2).value, metrics["real"]["totalTaxes"])
         comp = self.result["comparison"]["comparisons"][0]
         self.assertAlmostEqual(ws.cell(row=_find_row(ws, "Final portfolio Δ"), column=2).value, comp["finalPortfolioRealDelta"])
-        self.assertIn("real 2026$", self.wb["Cover"].cell(row=6, column=2).value)
+        self.assertIn("real 2027$", self.wb["Cover"].cell(row=6, column=2).value)
 
     def test_real_totals_equal_sum_of_deflated_rows(self) -> None:
         entry = self.result["scenarios"][0]

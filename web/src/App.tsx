@@ -1,6 +1,6 @@
 import { Component, useEffect, useState, type ReactNode } from "react";
 import { EMBEDDED } from "./embedded";
-import { StoreProvider, useAppState, useDispatch } from "./state/store";
+import { StoreProvider, planStartYear, useAppState, useDispatch } from "./state/store";
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
@@ -175,9 +175,10 @@ function SnapshotBanner() {
   );
 }
 
-/* Real 2026$ / Nominal — one switch for every page (and the export default). */
+/* Real / Nominal — one switch for every page (and the export default). */
 function DollarModeBar() {
-  const { realDollars } = useAppState();
+  const { realDollars, profile } = useAppState();
+  const year = planStartYear(profile);
   const dispatch = useDispatch();
   return (
     <div className="dollar-bar">
@@ -185,10 +186,10 @@ function DollarModeBar() {
         <button
           className={realDollars ? "on" : ""}
           aria-pressed={realDollars}
-          data-tip="Every amount converted to today's (2026) dollars — removes inflation so years compare directly"
+          data-tip={`Every amount converted to today's (${year}) dollars — removes inflation so years compare directly`}
           onClick={() => dispatch({ type: "setRealDollars", value: true })}
         >
-          Real 2026$
+          Real {year}$
         </button>
         <button
           className={!realDollars ? "on" : ""}

@@ -3,7 +3,7 @@
    each income stream, benefit and expense shows exactly when it applies. */
 
 import { useEffect, useRef, useState } from "react";
-import { useAppState, useDispatch, fmtMoney, NEGATIVE_COLORS, totalSaved, visiblePaths, usePathColor } from "../state/store";
+import { planStartYear, useAppState, useDispatch, fmtMoney, NEGATIVE_COLORS, totalSaved, visiblePaths, usePathColor } from "../state/store";
 import { Bars, LineChart, type Series } from "./Chart";
 import { CHART_STACKS, contributionTo, phaseLabel } from "./stacks";
 
@@ -287,7 +287,7 @@ function ChartPicker({
 export function ChartsPanel() {
   const state = useAppState();
   const dispatch = useDispatch();
-  const { results, realDollars, theme, chartsEnabled, hiddenPathIds } = state;
+  const { results, profile, realDollars, theme, chartsEnabled, hiddenPathIds } = state;
   const pathColorById = usePathColor();
   if (!results) return null;
 
@@ -296,7 +296,7 @@ export function ChartsPanel() {
   const shown = visiblePaths(allScenarios, hiddenPathIds, results.comparison?.baselineScenarioId ?? null);
   const scenarios: any[] = shown.map(({ entry }) => entry);
   const colorOf = (entry: any) => pathColorById(entry.scenarioId);
-  const unit = realDollars ? "real 2026$" : "nominal";
+  const unit = realDollars ? `real ${planStartYear(profile)}$` : "nominal";
   const enabled = chartsEnabled.filter((id) => KNOWN_IDS.has(id));
   const active = enabled.length ? enabled : ["net_cf"];
 

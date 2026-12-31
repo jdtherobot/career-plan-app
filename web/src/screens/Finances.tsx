@@ -4,7 +4,7 @@
    savings and living expenses are typed here. Assets are listed by account. */
 
 import { useState } from "react";
-import { useAppState, useDispatch, fmtMoney } from "../state/store";
+import { useAppState, useDispatch, fmtMoney, planStartYear } from "../state/store";
 import { HouseholdCard } from "../components/HouseholdCard";
 import { LinesOverview } from "../components/LinesOverview";
 import { SavingsPlanCard } from "../components/SavingsPlanCard";
@@ -53,7 +53,7 @@ function GroupHead({ title, amount, sign }: { title: string; amount: number; sig
 }
 
 export function Finances() {
-  const { manualInputs, results, bootstrap, scenarios } = useAppState();
+  const { manualInputs, results, bootstrap, scenarios, profile } = useAppState();
   const dispatch = useDispatch();
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("budget");
   const [showAll, setShowAll] = useState<Record<string, boolean>>({});
@@ -70,6 +70,9 @@ export function Finances() {
 
   const entry = results?.scenarios?.find((s: any) => s.scenarioId === scenarios[0]?.id) ?? results?.scenarios?.[0];
   const row0 = entry?.projection?.[0];
+  const startYear = planStartYear(profile);
+  const baseYear = profile?.baseYear ?? 2026;
+  const startYears = Array.from({ length: Math.max(startYear - baseYear, 0) + 3 }, (_, i) => baseYear + i);
   const lineDefs: any[] = bootstrap?.lineDefs ?? [];
   const monthlyOf = (line: string) => (row0?.lines?.[line]?.value ?? 0) / 12;
 
@@ -231,12 +234,27 @@ export function Finances() {
           <div className="budget-total">
             <GroupHead title="Left over" amount={leftover} />
             <p className="notice" style={{ margin: 0 }}>
-              Income − taxes − saving &amp; investing − living expenses. It goes to cash or your brokerage, as set above.
+              Income − taxes − saving &amp; investing − living expenses. It tops up your cash first, then goes to the brokerage, as set above.
             </p>
           </div>
         </>
       )}
-      {tab === "assets" && sectionCards("assets", manualInputs.assets ?? [])}
+      {tab === "assets" && (
+        <>
+          <div className="row" style={{ marginBottom: 14, fontSize: 13 }}>
+            <label htmlFor="plan-start">Balances as of the start of</label>
+            <select
+              id="plan-start"
+              value={startYear}
+              onChange={(e) => dispatch({ type: "setProfile", profile: { ...profile, planStartYear: Number(e.target.value) } })}
+            >
+              {startYears.map((y) => <option key={y} value={y}>{y}</option>)}
+            </select>
+            <span className="notice">The plan adds contributions from this year on. Move it forward when you update your balances.</span>
+          </div>
+          {sectionCards("assets", manualInputs.assets ?? [])}
+        </>
+      )}
       {tab === "debts" && sectionCards("debts", manualInputs.debts ?? [])}
 
       <div style={{ height: 24 }} />

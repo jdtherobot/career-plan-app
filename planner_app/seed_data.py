@@ -33,6 +33,13 @@ PLANNER_PROFILE: dict[str, Any] = {
 }
 
 
+# What a new plan starts from. The base year stays 2026 because prices, pay
+# tables and duty stations are dated from it; years before planStartYear are
+# history (they count toward Social Security and service) and the projection,
+# balances and contributions begin at planStartYear.
+DEFAULT_PROFILE: dict[str, Any] = {**PLANNER_PROFILE, "startAge": 37, "planStartYear": 2027}
+
+
 PATH_TEMPLATES: list[dict[str, Any]] = [
     {
         "id": "PATH_A",

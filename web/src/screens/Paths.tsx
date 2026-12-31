@@ -1,7 +1,7 @@
 /* Path Builder: compose a life path from blocks. Every change recomputes. */
 
 import { useState } from "react";
-import { useAppState, useDispatch, usePathColor, fmtMoney } from "../state/store";
+import { planStartYear, useAppState, useDispatch, usePathColor, fmtMoney } from "../state/store";
 import { GradBlockEditor } from "../components/GradBlockEditor";
 import { StationTimeline } from "../components/StationTimeline";
 import { SocialSecurityPanel } from "../components/SocialSecurityPanel";
@@ -443,7 +443,7 @@ export function Paths() {
               <p className="section-h">Live preview</p>
               <table className="kv">
                 <tbody>
-                  <tr><td>Final (real 2026$)</td><td>{fmtMoney(metrics.finalPortfolioReal, true)}</td></tr>
+                  <tr><td>Final (real {planStartYear(state.profile)}$)</td><td>{fmtMoney(metrics.finalPortfolioReal, true)}</td></tr>
                   <tr><td>Pension starts</td><td>{metrics.pensionStartYear ?? "never"}</td></tr>
                   <tr><td>Lifetime pension</td><td>{fmtMoney(metrics.lifetimePensionValue, true)}</td></tr>
                 </tbody>
