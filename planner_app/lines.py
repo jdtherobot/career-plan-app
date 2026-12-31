@@ -14,7 +14,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-# kind: income lines add to cash in, expense lines to cash out.
+# kind: income lines add to cash in, expense lines to cash out; saving lines move
+# cash into an account (not a cost).
 # taxable: taxable income (taxes follow edits to these lines).
 # breakdown: the legacy incomeBreakdown / expenseBreakdown key the line feeds.
 LINE_DEFS: list[dict[str, Any]] = [
@@ -57,6 +58,15 @@ LINE_DEFS: list[dict[str, Any]] = [
     {"id": "moveIn", "label": "Move-in costs (overseas)", "kind": "expense", "group": "Living", "breakdown": "moveIn",
      "help": "One-time costs of setting up overseas housing; MIHA reimburses them."},
     {"id": "healthcare", "label": "Health coverage (premiums)", "kind": "expense", "group": "Health", "breakdown": "healthcareProgramCost"},
+    # --- Saving & investing (see savings.py) -------------------------------
+    {"id": "tspContribution", "label": "TSP", "kind": "saving", "group": "Saving & investing",
+     "help": "Your own TSP contribution, taken from your paycheck while on active duty. Added to your TSP balance."},
+    {"id": "k401Contribution", "label": "401(k)", "kind": "saving", "group": "Saving & investing",
+     "help": "Your own contribution while working a civilian job. The employer match is added separately."},
+    {"id": "rothIraContribution", "label": "Roth IRA", "kind": "saving", "group": "Saving & investing",
+     "help": "Needs earned income (pay, salary or a taxable stipend) in the year. In high-salary years a direct Roth contribution can be over the income limit; the plan assumes you use the backdoor route then."},
+    {"id": "brokerageContribution", "label": "Brokerage", "kind": "saving", "group": "Saving & investing",
+     "help": "Planned monthly investing in your taxable brokerage account."},
 ]
 
 LINE_BY_ID = {line["id"]: line for line in LINE_DEFS}

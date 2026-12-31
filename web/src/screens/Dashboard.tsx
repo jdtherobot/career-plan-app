@@ -2,7 +2,7 @@
    chart library, and the service-ribbon timelines. */
 
 import { useState } from "react";
-import { useAppState, useDispatch, fmtMoney, visiblePaths, usePathColor, useDollars } from "../state/store";
+import { useAppState, useDispatch, fmtMoney, totalSaved, visiblePaths, usePathColor, useDollars } from "../state/store";
 import { ChartsPanel } from "../components/ChartsPanel";
 import { Ribbon, RibbonScale } from "../components/Ribbon";
 import { MissingRatesBanner } from "../components/OhaEntry";
@@ -30,7 +30,7 @@ export function longTermStats(entry: any, realDollars: boolean) {
 
   const first20 = rows.slice(0, 20);
   const saved = first20.reduce(
-    (s, r) => s + r.retirementSavings + (r.employerMatch ?? 0) + r.positiveSurplusInvested,
+    (s, r) => s + totalSaved(r),
     0,
   );
   const earned = first20.reduce((s, r) => s + r.totalIncome, 0);

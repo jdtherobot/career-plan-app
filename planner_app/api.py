@@ -21,6 +21,7 @@ from .migration_v2 import migrate_legacy_scenarios
 from .reference_data import REFERENCE_DOMAINS, hydrate_military_reference_domains
 from .reference_v2 import merge_v2_reference_domains
 from .schema_v2 import ScenarioV2, validate_scenario
+from .savings import DEFAULT_SAVINGS_PLAN
 from .seed_data import (
     MANUAL_CASHFLOW_SEED,
     PLANNER_PROFILE,
@@ -43,7 +44,7 @@ def default_payload() -> dict[str, Any]:
     return {
         "plannerProfile": PLANNER_PROFILE,
         "scenarios": [scenario.to_dict() for scenario in scenarios],
-        "manualInputs": MANUAL_CASHFLOW_SEED,
+        "manualInputs": {**copy.deepcopy(MANUAL_CASHFLOW_SEED), "savingsPlan": copy.deepcopy(DEFAULT_SAVINGS_PLAN)},
         "baselineId": scenarios[0].id if scenarios else None,
     }
 

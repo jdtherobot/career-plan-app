@@ -141,6 +141,7 @@ from .engine import (  # reuse legacy building blocks that remain correct
     _value,
 )
 from .manual_finance import flatten_manual_finance_group
+from .savings import LINE_TO_ACCOUNT, add_contribution_lines, contribution_limits, resolve_savings_plan
 from .models import YearProjection
 from .reference_data import REFERENCE_DOMAINS, hydrate_military_reference_domains
 from .reference_v2 import merge_v2_reference_domains
@@ -376,24 +377,6 @@ def _segment_healthcare(segment: YearSegment, domains: dict, age: int, calendar_
     return _profile_cost(profile, calendar_year, family, people), profile_id
 
 
-def _contribution_policy_id(activity_type: str) -> str:
-    if activity_type == "active_duty":
-        return "military_retirement_contribution"
-    if activity_type in ("tech_career", "research_career"):
-        return "civilian_retirement_contribution"
-    return "phd_retirement_contribution"
-
-
-def _account_for_destination(destination_id: str | None) -> str:
-    if destination_id == "tsp":
-        return "tspRoth"
-    if destination_id == "401k":
-        return "trad401k"
-    if destination_id == "roth_ira":
-        return "rothIra"
-    return "brokerage"
-
-
 def _ss_annual(scenario: ScenarioV2, domains: dict, age: int, auto_monthly: float | None = None,
                years_from_today: int = 0) -> float:
     """Annual benefit in a year. Auto mode starts from the SSA-formula monthly
@@ -551,7 +534,8 @@ def project_scenario_v2(
 
     growth_policy = _domain_lookup(domains, "investment_policies", "portfolio_growth_core") or {}
     return_rate = float(growth_policy.get("annualReturnRate", 0.07))
-    surplus_rate = float(growth_policy.get("surplusInvestmentRate", 0.2))
+    savings_plan = resolve_savings_plan(manual_inputs)
+    surplus_rate = savings_plan["leftoverToBrokerage"]
     withdrawal_rate = float(growth_policy.get("withdrawalRate", 0.04))
     inflation = _rule(domains, "inflation_general_default", default=0.025)
     # VA compensation and military retired pay get the same statutory COLA as
@@ -562,15 +546,17 @@ def project_scenario_v2(
     gi_months_total = int(_rule(domains, "gi_bill_usage_default", field="valueNumber", default=36))
 
     # --- Opening account ledger from Manual Finance assets --------------------
+    def held(*item_ids: str) -> float:
+        return sum(_manual_asset_amount_any(asset_inputs, [item_id]) for item_id in item_ids)
+
     accounts = {
-        "cash": (
-            _manual_asset_amount_any(asset_inputs, ["asset_checking", "checking_accounts"])
-            + _manual_asset_amount_any(asset_inputs, ["asset_savings", "savings_accounts"])
-        ),
-        "brokerage": _manual_asset_amount_any(asset_inputs, ["asset_brokerage", "stocks_bonds"]),
-        "rothIra": _manual_asset_amount_any(asset_inputs, ["asset_roth_ira", "ira_pensions"]),
-        "tspRoth": _manual_asset_amount_any(asset_inputs, ["asset_tsp", "tsp"]),
-        "trad401k": 0.0,
+        "cash": held("asset_checking", "checking_accounts", "asset_savings", "savings_accounts",
+                     "emergency_savings", "cash_on_hand", "money_market_accounts", "certificates_of_deposit"),
+        # mutual_funds: plans saved before assets were listed by account.
+        "brokerage": held("asset_brokerage", "stocks_bonds", "mutual_funds"),
+        "rothIra": held("asset_roth_ira", "ira_pensions"),
+        "tspRoth": held("asset_tsp", "tsp"),
+        "trad401k": held("k401_403b", "traditional_ira"),
     }
     brokerage_basis = accounts["brokerage"]
     cash_floor = accounts["cash"]  # preserve the starting reserve as the floor
@@ -853,14 +839,6 @@ def project_scenario_v2(
                     move_in.status = "covered"
                     move_in.note("Move-in costs (fees, appliances, hookups) reimbursed by MIHA — nets to $0.")
 
-            # Contributions for this segment.
-            policy = _domain_lookup(domains, "investment_policies", _contribution_policy_id(seg.activity_type)) or {}
-            contribution = float(policy.get("annualContribution", 0) or 0) * f
-            if seg.activity_type == "retire":
-                contribution = 0.0
-            account_key = _account_for_destination(policy.get("destinationId"))
-            contributions_by_account[account_key] += contribution
-
             segments_meta.append({
                 "blockId": seg.block_id, "type": seg.block_type, "months": seg.months,
                 "phaseLabel": seg.phase_label, "activityType": seg.activity_type,
@@ -875,6 +853,13 @@ def project_scenario_v2(
             hh_growth = category_growth.get(key, category_growth["miscellaneous"])
             year_lines.add(item["id"], item["monthly"] * 12.0 * (1 + hh_growth) ** year_index, 12.0)
             household_categories[item["id"]] = item
+
+        # Planned contributions, one line per account (editable per year).
+        add_contribution_lines(
+            year_lines, segments, savings_plan,
+            contribution_limits(domains, calendar_year, age, inflation),
+            growth=(1 + inflation) ** year_index,
+        )
 
         weight = sum(w for w, _, _ in rate_samples) or 1.0
         fallback_tax = (
@@ -908,7 +893,9 @@ def project_scenario_v2(
                 expense_breakdown_total[category] += value
                 living += value
                 continue
-            if definition["kind"] == "income":
+            if definition["kind"] == "saving":
+                contributions_by_account[LINE_TO_ACCOUNT[line_id]] += value
+            elif definition["kind"] == "income":
                 income_breakdown[definition["breakdown"]] = income_breakdown.get(definition["breakdown"], 0.0) + value
                 if definition.get("taxable"):
                     gross += value
@@ -956,7 +943,9 @@ def project_scenario_v2(
         retirement_contributions = sum(contributions_by_account.values())
         taxes = federal_tax + state_tax
         net_cash_flow = gross + tax_free - taxes - healthcare - living - retirement_contributions
+        # Whatever is left is kept: a chosen share is invested, the rest stays in cash.
         surplus_invested = max(net_cash_flow, 0.0) * surplus_rate
+        leftover_to_cash = max(net_cash_flow, 0.0) - surplus_invested
 
         # --- Ledger update ---------------------------------------------------
         growth_by_account = {key: (accounts[key] * return_rate if key != "cash" else 0.0) for key in accounts}
@@ -965,6 +954,7 @@ def project_scenario_v2(
         for key, value in contributions_by_account.items():
             accounts[key] += value
         accounts["trad401k"] += employer_match
+        accounts["cash"] += leftover_to_cash
         accounts["brokerage"] += surplus_invested
         brokerage_basis += surplus_invested
 
@@ -1075,10 +1065,11 @@ def project_scenario_v2(
                                "totalTaxes": taxes + withdrawals["taxesOnWithdrawals"]},
                 savings_breakdown={"retirementSavings": retirement_contributions,
                                    "surplusInvested": surplus_invested,
+                                   "leftoverToCash": leftover_to_cash,
                                    "employerMatch": employer_match},
                 investment_breakdown={"contributions": {**contributions_by_account,
                                                         "employerMatch": employer_match,
-                                                        "totalContributions": retirement_contributions + surplus_invested + employer_match},
+                                                        "totalContributions": retirement_contributions + surplus_invested + leftover_to_cash + employer_match},
                                       "growth": {"assumedReturnRate": return_rate,
                                                  "portfolioGrowth": sum(growth_by_account.values())}},
                 portfolio_breakdown={"accounts": dict(accounts),

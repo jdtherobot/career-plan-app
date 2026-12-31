@@ -50,6 +50,10 @@ def _sub(outer: str, key: str) -> Callable[[dict[str, Any]], Any]:
     return lambda row: (row.get(outer) or {}).get(key, 0)
 
 
+def _contribution(account: str) -> Callable[[dict[str, Any]], Any]:
+    return lambda row: ((row.get("investmentBreakdown") or {}).get("contributions") or {}).get(account, 0)
+
+
 def _portfolio_withdrawals(row: dict[str, Any]) -> float:
     w = row.get("withdrawals") or {}
     return sum(v for k, v in w.items() if k != "taxesOnWithdrawals" and isinstance(v, (int, float)))
@@ -80,9 +84,13 @@ ANNUAL_DETAIL_SPEC: list[tuple[str, Callable[[dict[str, Any]], Any], str | None]
     ("Total taxes", lambda r: r.get("taxes"), MONEY_FMT),
     ("Healthcare", lambda r: r.get("healthcareCost"), MONEY_FMT),
     ("Living expenses", lambda r: r.get("livingExpenses"), MONEY_FMT),
-    ("Retirement contributions", lambda r: r.get("retirementSavings"), MONEY_FMT),
+    ("TSP contributions", _contribution("tspRoth"), MONEY_FMT),
+    ("401(k) contributions", _contribution("trad401k"), MONEY_FMT),
+    ("Roth IRA contributions", _contribution("rothIra"), MONEY_FMT),
+    ("Brokerage contributions", _contribution("brokerage"), MONEY_FMT),
     ("Employer match", lambda r: r.get("employerMatch"), MONEY_FMT),
-    ("Surplus invested", lambda r: r.get("positiveSurplusInvested"), MONEY_FMT),
+    ("Leftover invested (brokerage)", lambda r: r.get("positiveSurplusInvested"), MONEY_FMT),
+    ("Leftover kept in cash", _sub("savingsBreakdown", "leftoverToCash"), MONEY_FMT),
     ("Net cash flow", lambda r: r.get("netCashFlow"), MONEY_RED_FMT),
     ("Unfunded spending", lambda r: r.get("unfundedSpending"), MONEY_RED_FMT),
     ("Portfolio withdrawals", _portfolio_withdrawals, MONEY_FMT),
@@ -151,12 +159,13 @@ def _find(records: list[dict[str, Any]], record_id: str) -> dict[str, Any]:
 def _policy_rows(payload: dict[str, Any]) -> list[tuple[str, Any, str | None]]:
     """Key model assumptions, after applying the user's reference overrides."""
     from .api import apply_reference_overrides
+    from .savings import resolve_savings_plan
 
     domains, _tables = apply_reference_overrides(payload.get("referenceOverrides") or [])
     growth = _find(domains.get("investment_policies", []), "portfolio_growth_core")
     rows: list[tuple[str, Any, str | None]] = [
         ("Portfolio annual return", growth.get("annualReturnRate"), PCT_FMT),
-        ("Surplus investment rate", growth.get("surplusInvestmentRate"), PCT_FMT),
+        ("Leftover cash moved to brokerage", resolve_savings_plan(payload.get("manualInputs"))["leftoverToBrokerage"], PCT_FMT),
         ("Retirement withdrawal rate", growth.get("withdrawalRate"), PCT_FMT),
     ]
     for rule_id, label in [

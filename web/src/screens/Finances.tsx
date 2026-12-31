@@ -1,25 +1,21 @@
-/* Finances: the personal baseline. Two kinds of rows:
-   - Manual items (yours): directly editable, feed the engine.
-   - Sourced items (reference-backed, e.g. military pay): pre-filled from the
-     live projection, locked here, with a link to the source that drives them. */
+/* Finances: the primary editing screen. The monthly budget runs top to bottom
+   the way money moves: income, taxes, saving & investing, living expenses,
+   then what's left over. Income and taxes come from the live projection;
+   savings and living expenses are typed here. Assets are listed by account. */
 
 import { useState } from "react";
 import { useAppState, useDispatch, fmtMoney } from "../state/store";
 import { HouseholdCard } from "../components/HouseholdCard";
 import { LinesOverview } from "../components/LinesOverview";
+import { SavingsPlanCard } from "../components/SavingsPlanCard";
 import { YearDrawer } from "../components/YearDrawer";
 
-/* Which year-by-year line each Finances section / sourced row feeds. Sections
+/* Which year-by-year line each living-expense section feeds. Sections
    the engine doesn't break out (clothing, pets, …) roll into Miscellaneous. */
 const SECTION_LINE: Record<string, string> = {
   housing: "housing", utilities: "utilities", transportation: "transportation", food: "food",
   insurance: "insurance", healthcare: "healthcareOutOfPocket", personal: "personal", gifts: "gifts",
 };
-const ITEM_LINE: Record<string, string> = {
-  monthly_base_pay: "basePay", bah_housing: "bah", bas: "bas", oha: "oha", cola: "cola",
-  va_benefits: "va", military_retirement_pay: "pension",
-};
-
 function ByYearButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
     <button className="by-year-btn" onClick={onClick} aria-label={`${label}: year by year`} title="Year by year">
@@ -34,37 +30,32 @@ function ByYearButton({ onClick, label }: { onClick: () => void; label: string }
   );
 }
 
-const BUCKETS: { id: string; label: string; amountKey: string; unit: string }[] = [
-  { id: "income", label: "Monthly income", amountKey: "amountMonthly", unit: "/mo" },
-  { id: "expenses", label: "Monthly expenses", amountKey: "amountMonthly", unit: "/mo" },
-  { id: "assets", label: "Assets", amountKey: "amount", unit: "" },
-  { id: "debts", label: "Debts", amountKey: "amount", unit: "" },
-];
+type Bucket = "income" | "expenses" | "assets" | "debts";
+const TABS = [
+  { id: "budget", label: "Monthly budget" },
+  { id: "assets", label: "Assets" },
+  { id: "debts", label: "Debts" },
+] as const;
 
-/* Reference-backed items: where their value actually comes from, and how to
-   compute the current monthly figure from the year-0 projection row. */
-const SOURCED: Record<string, { source: string; href: string; monthly: (row0: any) => number }> = {
-  monthly_base_pay: {
-    source: "Military pay schedule",
-    href: "#assumptions",
-    monthly: (r) => (r?.incomeBreakdown?.militaryBasePay ?? 0) / 12,
-  },
-  bah_housing: {
-    source: "Military pay schedule (BAH)",
-    href: "#assumptions",
-    monthly: (r) => (r?.incomeBreakdown?.militaryBah ?? 0) / 12,
-  },
-  bas: {
-    source: "Military pay schedule (BAS)",
-    href: "#assumptions",
-    monthly: (r) => (r?.incomeBreakdown?.militaryBas ?? 0) / 12,
-  },
-};
+const amountKeyOf = (bucket: Bucket) => (bucket === "income" || bucket === "expenses" ? "amountMonthly" : "amount");
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+
+/* Asset sections the projection doesn't grow or draw on. */
+const NOT_PROJECTED = new Set(["other_assets", "real_estate", "personal_property"]);
+
+function GroupHead({ title, amount, sign }: { title: string; amount: number; sign?: string }) {
+  return (
+    <div className="budget-head">
+      <h3>{title}</h3>
+      <strong>{sign}{fmtMoney(amount)}<span>/mo</span></strong>
+    </div>
+  );
+}
 
 export function Finances() {
-  const { manualInputs, results } = useAppState();
+  const { manualInputs, results, bootstrap, scenarios } = useAppState();
   const dispatch = useDispatch();
-  const [bucket, setBucket] = useState("expenses");
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("budget");
   const [showAll, setShowAll] = useState<Record<string, boolean>>({});
   const [openLine, setOpenLine] = useState<string | null>(null);
 
@@ -77,158 +68,75 @@ export function Finances() {
     );
   }
 
-  const config = BUCKETS.find((b) => b.id === bucket)!;
-  const sections: any[] = manualInputs[bucket] ?? [];
-  const row0 = results?.scenarios?.[0]?.projection?.[0];
+  const entry = results?.scenarios?.find((s: any) => s.scenarioId === scenarios[0]?.id) ?? results?.scenarios?.[0];
+  const row0 = entry?.projection?.[0];
+  const lineDefs: any[] = bootstrap?.lineDefs ?? [];
+  const monthlyOf = (line: string) => (row0?.lines?.[line]?.value ?? 0) / 12;
 
-  function updateItem(sectionId: string, itemId: string, value: number) {
-    const next = {
-      ...manualInputs,
-      [bucket]: sections.map((section) =>
-        section.id !== sectionId
-          ? section
-          : {
-              ...section,
-              items: section.items.map((item: any) =>
-                item.id === itemId ? { ...item, [config.amountKey]: value } : item,
-              ),
-            },
-      ),
-    };
-    dispatch({ type: "setManualInputs", manualInputs: next });
+  function updateItem(bucket: Bucket, sectionId: string, itemId: string, value: number) {
+    dispatch({
+      type: "setManualInputs",
+      manualInputs: {
+        ...manualInputs,
+        [bucket]: manualInputs[bucket].map((section: any) =>
+          section.id !== sectionId
+            ? section
+            : {
+                ...section,
+                items: section.items.map((item: any) => (item.id === itemId ? { ...item, [amountKeyOf(bucket)]: value } : item)),
+              },
+        ),
+      },
+    });
   }
 
-  function isSourced(item: any): boolean {
-    return item.entryMode === "reference_backed_hidden" || SOURCED[item.id] !== undefined;
-  }
-
-  function sourcedValue(item: any): number | null {
-    const entry = SOURCED[item.id];
-    if (!entry) return null;
-    return entry.monthly(row0);
-  }
-
-  const manualTotal = sections.reduce(
-    (sum, section) =>
-      sum +
-      section.items.reduce(
-        (s: number, item: any) => (isSourced(item) ? s : s + (Number(item[config.amountKey]) || 0)),
-        0,
-      ),
-    0,
-  );
-
-  return (
-    <>
-      <header className="screen-head">
-        <h2>Finances</h2>
-        <p>
-          What everything costs and pays, year by year, on each path — calculated from where you are and what
-          you're doing, and editable for any year. Below it, <strong>your baseline</strong>: today's numbers, which
-          set your costs at your current station. <strong>Locked rows</strong> come from reference data (pay tables,
-          benefit rules).
-        </p>
-      </header>
-
-      <LinesOverview />
-      <HouseholdCard />
-
-      <p className="section-h">Your baseline (today)</p>
-      <div className="row" style={{ marginBottom: 14 }}>
-        <div className="toggle" role="group" aria-label="Bucket">
-          {BUCKETS.map((b) => (
-            <button key={b.id} className={bucket === b.id ? "on" : ""} onClick={() => setBucket(b.id)}>
-              {b.label}
-            </button>
-          ))}
-        </div>
-        <span className="notice" style={{ marginLeft: "auto", fontFamily: "var(--font-mono)" }}>
-          Manual total: {fmtMoney(manualTotal)}
-          {config.unit}
-        </span>
-      </div>
-
+  /* Cards of typed amounts, one per section. */
+  function sectionCards(bucket: Bucket, sections: any[]) {
+    const key = amountKeyOf(bucket);
+    return (
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
         {sections.map((section) => {
-          const important = section.items.filter(
-            (item: any) =>
-              (Number(item[config.amountKey]) || 0) !== 0 ||
-              isSourced(item) ||
-              item.isCustom ||
-              String(item.id).startsWith("migrated_"),
+          const listAll = section.id === "investment_accounts";
+          const used = section.items.filter(
+            (item: any) => (Number(item[key]) || 0) !== 0 || item.isCustom || String(item.id).startsWith("migrated_"),
           );
           const expanded = showAll[section.id];
-          const items = expanded ? section.items : important.length ? important : section.items.slice(0, 4);
+          const items = expanded || listAll ? section.items : used.length ? used : section.items.slice(0, 4);
           const hiddenCount = section.items.length - items.length;
           return (
             <section className="card" key={section.id}>
               <div className="row between" style={{ marginBottom: 4 }}>
                 <h3 style={{ margin: 0 }}>{section.label}</h3>
                 {bucket === "expenses" && (
-                  <ByYearButton
-                    label={section.label}
-                    onClick={() => setOpenLine(SECTION_LINE[section.id] ?? "miscellaneous")}
-                  />
+                  <ByYearButton label={section.label} onClick={() => setOpenLine(SECTION_LINE[section.id] ?? "miscellaneous")} />
                 )}
               </div>
-              {items.map((item: any) => {
-                if (isSourced(item)) {
-                  const computed = sourcedValue(item);
-                  const meta = SOURCED[item.id];
-                  return (
-                    <div className="row between" key={item.id} style={{ marginBottom: 6 }}>
-                      <span style={{ fontSize: 12.5, flex: 1 }}>
-                        {item.label}
-                        <span className="override-badge" title="Computed from reference data — locked here">
-                          sourced
-                        </span>
-                      </span>
-                      <span
-                        style={{
-                          fontFamily: "var(--font-mono)",
-                          fontSize: 12.5,
-                          color: "var(--ink-2)",
-                          textAlign: "right",
-                        }}
-                      >
-                        {computed !== null && row0 ? fmtMoney(computed) + "/mo" : "—"}
-                        <br />
-                        {ITEM_LINE[item.id] && (
-                          <>
-                            <ByYearButton label={item.label} onClick={() => setOpenLine(ITEM_LINE[item.id])} />{" "}
-                          </>
-                        )}
-                        <a
-                          href={meta?.href ?? "#assumptions"}
-                          style={{ fontSize: 11, color: "var(--accent)", fontFamily: "var(--font-ui)" }}
-                        >
-                          {meta?.source ?? "Reference data"} →
-                        </a>
-                      </span>
-                    </div>
-                  );
-                }
-                return (
-                  <div className="row between" key={item.id} style={{ marginBottom: 6 }}>
-                    <label htmlFor={`${section.id}-${item.id}`} style={{ fontSize: 12.5, flex: 1 }}>
-                      {String(item.id).startsWith("migrated_") ? `${item.label} (baseline)` : item.label}
-                    </label>
-                    <input
-                      id={`${section.id}-${item.id}`}
-                      type="number"
-                      style={{ width: 110 }}
-                      value={Number(item[config.amountKey]) || 0}
-                      onChange={(e) => updateItem(section.id, item.id, Number(e.target.value))}
-                    />
-                  </div>
-                );
-              })}
+              {bucket === "assets" && NOT_PROJECTED.has(section.id) && (
+                <p className="sub">Counted in total assets, not in the projection.</p>
+              )}
+              {section.id === "investment_accounts" && (
+                <p className="sub">The balance of each account, whatever funds or stocks it holds.</p>
+              )}
+              {items.map((item: any) => (
+                <div className="row between" key={item.id} style={{ marginBottom: 6 }}>
+                  <label htmlFor={`${section.id}-${item.id}`} style={{ fontSize: 12.5, flex: 1 }}>
+                    {String(item.id).startsWith("migrated_") ? `${item.label} (baseline)` : item.label}
+                  </label>
+                  <input
+                    id={`${section.id}-${item.id}`}
+                    type="number"
+                    style={{ width: 110 }}
+                    value={Number(item[key]) || 0}
+                    onChange={(e) => updateItem(bucket, section.id, item.id, Number(e.target.value))}
+                  />
+                </div>
+              ))}
               {hiddenCount > 0 && !expanded && (
                 <button className="small" onClick={() => setShowAll({ ...showAll, [section.id]: true })}>
                   Show {hiddenCount} more field{hiddenCount > 1 ? "s" : ""}
                 </button>
               )}
-              {expanded && (
+              {expanded && !listAll && (
                 <button className="small" onClick={() => setShowAll({ ...showAll, [section.id]: false })}>
                   Show fewer
                 </button>
@@ -237,6 +145,103 @@ export function Finances() {
           );
         })}
       </div>
+    );
+  }
+
+  const incomeLines = lineDefs.filter((d) => d.kind === "income" && monthlyOf(d.id) > 0.5);
+  const income = sum(incomeLines.map((d) => monthlyOf(d.id)));
+  const taxes = (row0?.taxes ?? 0) / 12;
+  const saving = (row0?.retirementSavings ?? 0) / 12;
+  const living = ((row0?.livingExpenses ?? 0) + (row0?.healthcareCost ?? 0)) / 12;
+  const leftover = (row0?.netCashFlow ?? 0) / 12;
+
+  /* Typed income the engine doesn't read yet: shown only when used or asked for. */
+  const typedIncome = (manualInputs.income ?? [])
+    .map((s: any) => ({ ...s, items: s.items.filter((i: any) => i.entryMode === "manual_only") }))
+    .filter((s: any) => s.items.length);
+  const typedIncomeUsed = typedIncome.some((s: any) => s.items.some((i: any) => Number(i.amountMonthly)));
+  const showTyped = showAll.typedIncome ?? typedIncomeUsed;
+
+  const bucketTotal = (bucket: Bucket) =>
+    sum((manualInputs[bucket] ?? []).flatMap((s: any) => s.items.map((i: any) => Number(i[amountKeyOf(bucket)]) || 0)));
+
+  return (
+    <>
+      <header className="screen-head">
+        <h2>Finances</h2>
+        <p>
+          Your money today: what comes in, what you invest, what you spend, and what each account holds. Tap{" "}
+          <strong>by year</strong> on anything to change a single year on a path.
+        </p>
+      </header>
+
+      <div className="row" style={{ marginBottom: 14 }}>
+        <div className="toggle" role="group" aria-label="Finances view">
+          {TABS.map((t) => (
+            <button key={t.id} className={tab === t.id ? "on" : ""} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        {tab !== "budget" && (
+          <span className="notice" style={{ marginLeft: "auto", fontFamily: "var(--font-mono)" }}>
+            Total: {fmtMoney(bucketTotal(tab))}
+          </span>
+        )}
+      </div>
+
+      {tab === "budget" && (
+        <>
+          <GroupHead title="Income" amount={income} />
+          <section className="card">
+            {incomeLines.map((d) => (
+              <div className="row between budget-row" key={d.id}>
+                <span>{d.label}</span>
+                <span className="budget-amt">
+                  {fmtMoney(monthlyOf(d.id))} <ByYearButton label={d.label} onClick={() => setOpenLine(d.id)} />
+                </span>
+              </div>
+            ))}
+            <p className="notice" style={{ margin: "8px 0 0" }}>
+              From the official pay tables for your grade and station (<a href="#assumptions">Assumptions</a>).{" "}
+              {!showTyped && (
+                <button className="linkish" onClick={() => setShowAll({ ...showAll, typedIncome: true })}>Other income fields</button>
+              )}
+            </p>
+          </section>
+          {showTyped && (
+            <>
+              <p className="notice" style={{ margin: "10px 0" }}>Other income is a note for now: the projection and the totals here don't use it yet.</p>
+              {sectionCards("income", typedIncome)}
+            </>
+          )}
+
+          <GroupHead title="Taxes" amount={taxes} sign="−" />
+          <section className="card">
+            <div className="row between budget-row"><span>Federal</span><span className="budget-amt">{fmtMoney((row0?.taxBreakdown?.federalTax ?? 0) / 12)}</span></div>
+            <div className="row between budget-row"><span>State</span><span className="budget-amt">{fmtMoney((row0?.taxBreakdown?.stateTax ?? 0) / 12)}</span></div>
+          </section>
+
+          <GroupHead title="Saving & investing" amount={saving} sign="−" />
+          <SavingsPlanCard byYear={(line, label) => <ByYearButton label={label} onClick={() => setOpenLine(line)} />} />
+
+          <GroupHead title="Living expenses" amount={living} sign="−" />
+          {sectionCards("expenses", manualInputs.expenses ?? [])}
+
+          <div className="budget-total">
+            <GroupHead title="Left over" amount={leftover} />
+            <p className="notice" style={{ margin: 0 }}>
+              Income − taxes − saving &amp; investing − living expenses. It goes to cash or your brokerage, as set above.
+            </p>
+          </div>
+        </>
+      )}
+      {tab === "assets" && sectionCards("assets", manualInputs.assets ?? [])}
+      {tab === "debts" && sectionCards("debts", manualInputs.debts ?? [])}
+
+      <div style={{ height: 24 }} />
+      <LinesOverview />
+      <HouseholdCard />
       {openLine && <YearDrawer lineId={openLine} onClose={() => setOpenLine(null)} />}
     </>
   );

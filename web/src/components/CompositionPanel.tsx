@@ -121,7 +121,7 @@ export function CompositionPanel({ entry, allEntries }: { entry: any; allEntries
     {
       id: "saved",
       title: "Savings put away",
-      sub: "Contributions + employer match + surplus invested",
+      sub: "Planned contributions by account + employer match + leftover cash",
       lineLabel: "Area",
       defaultView: "bars",
       line: () => <StackedArea series={series(SAVINGS_PARTS)} scaleAcross={across(SAVINGS_PARTS)} yLabel={`Saved/yr, ${unit}`} tipLabel={tip} />,

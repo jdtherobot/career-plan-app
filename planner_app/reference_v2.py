@@ -155,6 +155,14 @@ V2_REFERENCE_DOMAINS: dict[str, list[dict[str, Any]]] = {
         {"id": "cash_reserve_floor_months", "label": "Cash reserve floor (months of expenses)", "valueNumber": 6,
          "sourceLabel": "Planning convention", "sourceUrl": ""},
     ],
+    "contribution_limits": [
+        {"id": "limits_2026", "year": 2026, "label": "2026", "iraLimit": 7500.0, "iraCatchUp": 1100.0,
+         "deferralLimit": 24500.0, "deferralCatchUp": 8000.0, "deferralCatchUp60to63": 11250.0,
+         "sourceLabel": "IRS Notice 2025-67", "sourceUrl": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions"},
+        {"id": "limits_2027", "year": 2027, "label": "2027 (later years grow with inflation)", "iraLimit": 7500.0, "iraCatchUp": 1100.0,
+         "deferralLimit": 25500.0, "deferralCatchUp": 8500.0, "deferralCatchUp60to63": 11750.0,
+         "sourceLabel": "IRS Notice 2026-66", "sourceUrl": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-contributions"},
+    ],
     "retirement_tax_profiles": [
         {"id": "retirement_income_default", "label": "Retirement income taxes (pension + traditional withdrawals)",
          "federalRate": 0.12, "stateRate": 0.07,

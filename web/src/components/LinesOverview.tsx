@@ -7,7 +7,7 @@ import { fmtMoney, usePathColor, useAppState, useDollars } from "../state/store"
 import { lineLabel } from "./planHelpers";
 import { YearDrawer } from "./YearDrawer";
 
-const GROUP_ORDER = ["Military pay", "Work", "School", "Retirement & VA", "Living", "Health", "Household"];
+const GROUP_ORDER = ["Military pay", "Work", "School", "Retirement & VA", "Saving & investing", "Living", "Health", "Household"];
 
 function Spark({ values, highlight }: { values: number[]; highlight: boolean }) {
   const w = 120, h = 24;
