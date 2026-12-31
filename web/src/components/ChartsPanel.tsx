@@ -3,9 +3,9 @@
    each income stream, benefit and expense shows exactly when it applies. */
 
 import { useEffect, useRef, useState } from "react";
-import { useAppState, useDispatch, fmtMoney, NEGATIVE_COLORS, visiblePaths, usePathColor } from "../state/store";
+import { planStartYear, useAppState, useDispatch, fmtMoney, NEGATIVE_COLORS, totalSaved, visiblePaths, usePathColor } from "../state/store";
 import { Bars, LineChart, type Series } from "./Chart";
-import { CHART_STACKS, phaseLabel } from "./stacks";
+import { CHART_STACKS, contributionTo, phaseLabel } from "./stacks";
 
 type ChartView = "line" | "bars";
 
@@ -46,8 +46,11 @@ const BREAKDOWNS: Record<string, BreakdownRow[]> = {
     { label: "Taxes", metric: (r) => r.taxes, signed: true },
     { label: "Healthcare", metric: (r) => r.healthcareCost, signed: true },
     { label: "Living expenses", metric: (r) => r.livingExpenses, signed: true },
-    { label: "Contributions", metric: (r) => r.retirementSavings, signed: true },
-    { label: "Net cash flow", metric: (r) => r.netCashFlow },
+    { label: "TSP", metric: contributionTo("tspRoth"), signed: true },
+    { label: "401(k)", metric: contributionTo("trad401k"), signed: true },
+    { label: "Roth IRA", metric: contributionTo("rothIra"), signed: true },
+    { label: "Brokerage", metric: contributionTo("brokerage"), signed: true },
+    { label: "Left over (net cash flow)", metric: (r) => r.netCashFlow },
   ],
   portfolio: [
     { label: "Cash", metric: (r) => r.accountBalances?.cash ?? 0 },
@@ -81,10 +84,14 @@ const BREAKDOWNS: Record<string, BreakdownRow[]> = {
     { label: "Total", metric: (r) => r.taxes + r.healthcareCost + r.livingExpenses },
   ],
   savings: [
-    { label: "Contributions", metric: (r) => r.retirementSavings },
+    { label: "TSP", metric: contributionTo("tspRoth") },
+    { label: "401(k)", metric: contributionTo("trad401k") },
     { label: "Employer match", metric: (r) => r.employerMatch ?? 0 },
-    { label: "Surplus invested", metric: (r) => r.positiveSurplusInvested },
-    { label: "Total", metric: (r) => r.retirementSavings + (r.employerMatch ?? 0) + r.positiveSurplusInvested },
+    { label: "Roth IRA", metric: contributionTo("rothIra") },
+    { label: "Brokerage", metric: contributionTo("brokerage") },
+    { label: "Leftover invested", metric: (r) => r.positiveSurplusInvested },
+    { label: "Leftover kept in cash", metric: (r) => r.savingsBreakdown?.leftoverToCash ?? 0 },
+    { label: "Total", metric: totalSaved },
   ],
   taxes: [
     { label: "Federal", metric: (r) => r.taxBreakdown?.federalTax ?? 0 },
@@ -104,7 +111,7 @@ export const CHART_DEFS: ChartDef[] = [
   {
     id: "net_cf",
     title: "Net cash flow",
-    sub: "Income minus all expenses, per path — above zero you're saving, below you're drawing down",
+    sub: "Left over after taxes, expenses and planned investing — below zero you’re drawing down",
     metric: (r) => r.netCashFlow,
   },
   {
@@ -128,8 +135,8 @@ export const CHART_DEFS: ChartDef[] = [
   {
     id: "savings",
     title: "Savings put away",
-    sub: "Contributions + employer match + surplus invested, per path",
-    metric: (r) => r.retirementSavings + (r.employerMatch ?? 0) + r.positiveSurplusInvested,
+    sub: "Planned contributions + employer match + leftover cash, per path",
+    metric: totalSaved,
   },
   {
     id: "taxes",
@@ -280,7 +287,7 @@ function ChartPicker({
 export function ChartsPanel() {
   const state = useAppState();
   const dispatch = useDispatch();
-  const { results, realDollars, theme, chartsEnabled, hiddenPathIds } = state;
+  const { results, profile, realDollars, theme, chartsEnabled, hiddenPathIds } = state;
   const pathColorById = usePathColor();
   if (!results) return null;
 
@@ -289,7 +296,7 @@ export function ChartsPanel() {
   const shown = visiblePaths(allScenarios, hiddenPathIds, results.comparison?.baselineScenarioId ?? null);
   const scenarios: any[] = shown.map(({ entry }) => entry);
   const colorOf = (entry: any) => pathColorById(entry.scenarioId);
-  const unit = realDollars ? "real 2026$" : "nominal";
+  const unit = realDollars ? `real ${planStartYear(profile)}$` : "nominal";
   const enabled = chartsEnabled.filter((id) => KNOWN_IDS.has(id));
   const active = enabled.length ? enabled : ["net_cf"];
 

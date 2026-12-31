@@ -5,7 +5,10 @@
 import { useState } from "react";
 import { useAppState, useDispatch } from "../state/store";
 
-const DOMAIN_GROUPS: { title: string; note: string; domains: { id: string; label: string; fields: string[] }[] }[] = [
+/* "annualReturnRate" → "annual return rate" (headers are uppercased by CSS). */
+const fieldLabel = (field: string) => field.replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase();
+
+const DOMAIN_GROUPS: { title: string; note: string; domains: { id: string; label: string; fields: string[]; only?: string[] }[] }[] = [
   {
     title: "Compensation catalogs",
     note: "levels.fyi-sourced comp used by work blocks.",
@@ -52,7 +55,8 @@ const DOMAIN_GROUPS: { title: string; note: string; domains: { id: string; label
       { id: "retirement_tax_profiles", label: "Retirement taxes", fields: ["federalRate", "stateRate"] },
       { id: "medicare_profiles", label: "Medicare", fields: ["annualCost", "inflationRate", "startAge"] },
       { id: "ss_claim_factors", label: "Social Security claim factors", fields: ["factor"] },
-      { id: "investment_policies", label: "Investment policies", fields: ["annualReturnRate", "surplusInvestmentRate", "annualContribution"] },
+      { id: "investment_policies", label: "Investment growth", fields: ["annualReturnRate"], only: ["portfolio_growth_core"] },
+      { id: "contribution_limits", label: "IRS contribution limits", fields: ["iraLimit", "iraCatchUp", "deferralLimit", "deferralCatchUp"] },
     ],
   },
 ];
@@ -138,7 +142,7 @@ export function Assumptions() {
           <p className="section-h">{group.title}</p>
           <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))" }}>
             {group.domains.map((domain) => {
-              const rows = catalogs[domain.id] ?? [];
+              const rows = (catalogs[domain.id] ?? []).filter((r: any) => !domain.only || domain.only.includes(r.id));
               if (!rows.length) return null;
               return (
                 <div className="card" key={domain.id}>
@@ -149,7 +153,7 @@ export function Assumptions() {
                       <thead>
                         <tr>
                           <th>Record</th>
-                          {domain.fields.map((f) => <th key={f}>{f}</th>)}
+                          {domain.fields.map((f) => <th key={f}>{fieldLabel(f)}</th>)}
                         </tr>
                       </thead>
                       <tbody>

@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { EMBEDDED, bytesToB64 } from "../embedded";
 import { exportXlsxBase64 } from "../engine/client";
 import { buildReportHtml } from "../report/buildReport";
-import { buildPayload, clearLocalData, exportStateJson, normalizeScenarios, useAppState, useDispatch } from "../state/store";
+import { buildPayload, clearLocalData, exportStateJson, normalizeFinances, normalizeProfile, normalizeScenarios, planStartYear, useAppState, useDispatch } from "../state/store";
 
 // Assembled at runtime so the literal never appears inside the bundled JS —
 // the template must contain exactly one occurrence (its placeholder script).
@@ -24,6 +24,7 @@ export function ExportScreen() {
   const state = useAppState();
   const dispatch = useDispatch();
   const { results } = state;
+  const dollarYear = planStartYear(state.profile);
   const [busy, setBusy] = useState<string | null>(null);
   // Excel dollar basis: defaults to the app-wide switch, can be changed here.
   const [xlsxDollars, setXlsxDollars] = useState<"real" | "nominal" | null>(null);
@@ -40,11 +41,11 @@ export function ExportScreen() {
       const b64 = await exportXlsxBase64(results, buildPayload(state), meta);
       const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
       download(
-        `career_plan_advisor_workbook_${dollarsChoice === "real" ? "real_2026_dollars" : "nominal"}.xlsx`,
+        `career_plan_advisor_workbook_${dollarsChoice === "real" ? `real_${dollarYear}_dollars` : "nominal"}.xlsx`,
         new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),
       );
       setMessage(
-        `Advisor workbook downloaded in ${dollarsChoice === "real" ? "today's dollars (real 2026$)" : "each year's own dollars (nominal)"} — cover, comparison, and full annual detail per path.`,
+        `Advisor workbook downloaded in ${dollarsChoice === "real" ? `today's dollars (real ${dollarYear}$)` : "each year's own dollars (nominal)"} — cover, comparison, and full annual detail per path.`,
       );
     } catch (error) {
       setMessage(`Export failed: ${error}`);
@@ -133,11 +134,10 @@ export function ExportScreen() {
       dispatch({
         type: "replaceAll",
         payload: {
-          profile: data.plannerProfile,
+          profile: normalizeProfile(data.plannerProfile, state.bootstrap),
           scenarios: normalizeScenarios(data.scenarios, state.bootstrap),
-          manualInputs: data.manualInputs,
           baselineId: data.baselineId ?? data.scenarios[0]?.id ?? null,
-          referenceOverrides: data.referenceOverrides ?? [],
+          ...normalizeFinances(data.manualInputs, data.referenceOverrides ?? [], state.bootstrap),
         },
       });
       setMessage("Backup imported — projections recomputing now.");
@@ -178,7 +178,7 @@ export function ExportScreen() {
           <label className="field">Dollars in the workbook</label>
           <div className="toggle" role="group" aria-label="Workbook dollar basis" style={{ marginBottom: 10 }}>
             <button className={dollarsChoice === "real" ? "on" : ""} aria-pressed={dollarsChoice === "real"} onClick={() => setXlsxDollars("real")}>
-              Real 2026$
+              Real {dollarYear}$
             </button>
             <button className={dollarsChoice === "nominal" ? "on" : ""} aria-pressed={dollarsChoice === "nominal"} onClick={() => setXlsxDollars("nominal")}>
               Nominal
@@ -186,7 +186,7 @@ export function ExportScreen() {
           </div>
           <p className="notice" style={{ margin: "0 0 10px" }}>
             {dollarsChoice === "real"
-              ? "Every amount converted to today's dollars — the same numbers you see with Real 2026$ on."
+              ? `Every amount converted to today's dollars — the same numbers you see with Real ${dollarYear}$ on.`
               : "Every amount in that year's own dollars — what the paycheck or bill will say."}
           </p>
           <button className="primary" onClick={doXlsx} disabled={!results || busy !== null}>

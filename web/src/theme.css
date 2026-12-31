@@ -934,7 +934,7 @@ table.data.fixed-cols .th-label { display: block; overflow: hidden; text-overflo
 .path-card.drop-before::before { left: -12px; }
 .path-card.drop-after::before { right: -12px; }
 
-/* ---------- global Real 2026$ / Nominal switch (every page) ---------- */
+/* ---------- global Real / Nominal switch (every page) ---------- */
 .dollar-bar {
   position: sticky; top: calc(var(--site-header-h) + 6px); z-index: 25;
   display: flex; justify-content: flex-end; margin: -14px 0 6px;
@@ -951,3 +951,27 @@ table.data.fixed-cols .th-label { display: block; overflow: hidden; text-overflo
 @media (max-width: 720px) {
   .dollar-bar { margin: 0 0 10px; justify-content: flex-start; }
 }
+
+/* ---------- finances: monthly budget ---------- */
+.budget-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.budget-head h3 {
+  margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink);
+}
+.budget-head strong { font-family: var(--font-mono); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.budget-head strong span { font-size: 11px; color: var(--ink-3); }
+.budget-row { font-size: 13px; padding: 5px 0; flex-wrap: nowrap; }
+.budget-amt { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+.budget-total .budget-head { border-bottom: 2px solid var(--gold); }
+.save-row { padding: 12px 0; border-bottom: 1px solid var(--line-2); display: grid; gap: 8px; }
+.save-row:first-child { padding-top: 0; }
+.save-max { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.save-phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 460px; }
+.save-phases label { display: grid; gap: 4px; min-width: 0; }
+.save-phases label span {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap;
+}
+.save-phases input { width: 100%; min-width: 0; box-sizing: border-box; }

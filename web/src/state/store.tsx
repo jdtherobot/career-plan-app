@@ -278,12 +278,18 @@ export function normalizeScenarios(scenarios: any[], bootstrap: any): any[] {
   })));
 }
 
-/* Real 2026$ vs. nominal: one rule for every number tied to a projection
+/* First projected year; "today's dollars" are this year's dollars. */
+export function planStartYear(profile: any): number {
+  return Number(profile?.planStartYear ?? profile?.baseYear ?? 2026);
+}
+
+/* Real vs. nominal: one rule for every number tied to a projection
    year. Real = the year's amount x realDollarFactor (today's dollars); nominal
    = that year's own dollars. Lifetime totals swap to metrics.real. Values you
    type in today's dollars (Finances, household, salary, OHA) need no change. */
 export function useDollars() {
-  const { realDollars } = useAppState();
+  const { realDollars, profile } = useAppState();
+  const year = planStartYear(profile);
   const factor = (row: any) => (realDollars ? Number(row?.realDollarFactor ?? 1) || 1 : 1);
   return {
     real: realDollars,
@@ -294,8 +300,9 @@ export function useDollars() {
       const realValue = entry?.metrics?.real?.[key];
       return realDollars && typeof realValue === "number" ? realValue : entry?.metrics?.[key];
     },
-    unit: realDollars ? "real 2026$" : "nominal",
-    unitLong: realDollars ? "today's dollars (2026)" : "each year's own dollars (nominal)",
+    year,
+    unit: realDollars ? `real ${year}$` : "nominal",
+    unitLong: realDollars ? `today's dollars (${year})` : "each year's own dollars (nominal)",
   };
 }
 
@@ -314,8 +321,16 @@ export function usePathColor(): (id: string) => string {
    predate it get the default timeline once — single until 2034, then one
    dependent — which the user can move or remove in Household. */
 export const DEFAULT_DEPENDENTS_FROM = 2034;
-export function normalizeProfile(profile: any): any {
-  if (!profile || profile.householdTimelineSeeded) return profile;
+export function normalizeProfile(saved: any, bootstrap: any): any {
+  if (!saved) return saved;
+  /* Profile v5: the plan starts in planStartYear (balances and contributions
+     begin there; earlier years are history). The old demo age moves with it. */
+  const defaults = bootstrap?.plannerProfile;
+  const profile =
+    saved.planStartYear || !defaults?.planStartYear
+      ? saved
+      : { ...saved, planStartYear: defaults.planStartYear, startAge: saved.startAge === 36 ? defaults.startAge : saved.startAge };
+  if (profile.householdTimelineSeeded) return profile;
   const household: any[] = Array.isArray(profile.household) ? profile.household : [];
   return {
     ...profile,
@@ -324,6 +339,66 @@ export function normalizeProfile(profile: any): any {
       ? household
       : [{ id: "m_dependent", name: "Dependent", dependent: true, fromYear: DEFAULT_DEPENDENTS_FROM, toYear: null, costs: [] }],
   };
+}
+
+/* Finances v2: assets are listed by account and contributions live in
+   manualInputs.savingsPlan. Runs once per saved plan (or imported backup):
+   - Mutual funds + Stocks / bonds become Brokerage. The $10,000 demo value is
+     dropped when real mutual-fund money was entered beside it.
+   - Contribution amounts typed in Assumptions are dropped: they moved to
+     Finances and start from the default plan.
+   Custom rows and every other amount carry over unchanged. */
+const RETIRED_POLICY_FIELDS = new Set(["annualContribution", "monthlyContribution", "surplusInvestmentRate"]);
+const RETIRED_INCOME_ITEMS = new Set(["tsp", "k401", "spouse_tsp"]);
+
+export function normalizeFinances(manualInputs: any, overrides: any[], bootstrap: any): { manualInputs: any; referenceOverrides: any[] } {
+  const referenceOverrides = (overrides ?? []).filter(
+    (o) => !(o.domain === "investment_policies" && RETIRED_POLICY_FIELDS.has(o.field)),
+  );
+  const defaults = bootstrap?.defaults?.manualInputs;
+  if (!manualInputs || manualInputs.savingsPlan || !defaults) return { manualInputs, referenceOverrides };
+
+  const saved: any[] = (manualInputs.assets ?? []).flatMap((s: any) =>
+    (s.items ?? []).map((item: any) => ({ ...item, sectionId: s.id })),
+  );
+  const amountOf = (id: string) => Number(saved.find((i) => i.id === id)?.amount) || 0;
+  const demoBrokerage = (defaults.assets ?? []).flatMap((s: any) => s.items).find((i: any) => i.id === "stocks_bonds")?.amount;
+  const funds = amountOf("mutual_funds");
+  const stocks = amountOf("stocks_bonds");
+  const brokerage = funds > 0 && stocks === demoBrokerage ? funds : funds + stocks;
+
+  const known = new Set<string>(["mutual_funds"]);
+  const assets = (defaults.assets ?? []).map((section: any) => ({
+    ...section,
+    items: section.items.map((item: any) => {
+      known.add(item.id);
+      if (item.id === "stocks_bonds") return { ...item, amount: brokerage, notes: "" };
+      const old = saved.find((i) => i.id === item.id);
+      return { ...item, amount: Number(old?.amount) || 0, notes: old?.notes ?? "" };
+    }),
+  }));
+  for (const item of saved) {
+    if (known.has(item.id)) continue;
+    const { sectionId, ...rest } = item;
+    const target = assets.find((s: any) => s.id === sectionId) ?? assets.find((s: any) => s.id === "other_assets");
+    target?.items.push(rest);
+  }
+  return {
+    referenceOverrides,
+    manualInputs: {
+      ...manualInputs,
+      assets,
+      income: (manualInputs.income ?? []).map((s: any) => ({ ...s, items: (s.items ?? []).filter((i: any) => !RETIRED_INCOME_ITEMS.has(i.id)) })),
+      expenses: (manualInputs.expenses ?? []).map((s: any) => (s.id === "contributions" ? { ...s, label: "Donations" } : s)),
+      savingsPlan: defaults.savingsPlan,
+    },
+  };
+}
+
+/* Everything set aside in a year: planned contributions, employer match, and
+   leftover cash (invested or kept). */
+export function totalSaved(row: any): number {
+  return row.retirementSavings + (row.employerMatch ?? 0) + row.positiveSurplusInvested + (row.savingsBreakdown?.leftoverToCash ?? 0);
 }
 
 /* Visible paths for charts/comparisons, each with its stable color index. */
@@ -424,11 +499,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       dispatch({
         type: "hydrate",
         payload: {
-          profile: normalizeProfile(seed.plannerProfile ?? defaults.plannerProfile),
+          profile: normalizeProfile(seed.plannerProfile ?? defaults.plannerProfile, bootstrap),
           scenarios: normalizeScenarios(seed.scenarios ?? defaults.scenarios, bootstrap),
-          manualInputs: seed.manualInputs ?? defaults.manualInputs,
           baselineId: seed.baselineId ?? defaults.baselineId,
-          referenceOverrides: seed.referenceOverrides ?? [],
+          ...normalizeFinances(seed.manualInputs ?? defaults.manualInputs, seed.referenceOverrides ?? [], bootstrap),
         },
       });
     })();

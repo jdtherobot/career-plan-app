@@ -2,7 +2,7 @@
    chart library, and the service-ribbon timelines. */
 
 import { useState } from "react";
-import { useAppState, useDispatch, fmtMoney, visiblePaths, usePathColor, useDollars } from "../state/store";
+import { planStartYear, useAppState, useDispatch, fmtMoney, totalSaved, visiblePaths, usePathColor, useDollars } from "../state/store";
 import { ChartsPanel } from "../components/ChartsPanel";
 import { Ribbon, RibbonScale } from "../components/Ribbon";
 import { MissingRatesBanner } from "../components/OhaEntry";
@@ -30,7 +30,7 @@ export function longTermStats(entry: any, realDollars: boolean) {
 
   const first20 = rows.slice(0, 20);
   const saved = first20.reduce(
-    (s, r) => s + r.retirementSavings + (r.employerMatch ?? 0) + r.positiveSurplusInvested,
+    (s, r) => s + totalSaved(r),
     0,
   );
   const earned = first20.reduce((s, r) => s + r.totalIncome, 0);
@@ -45,6 +45,7 @@ export function longTermStats(entry: any, realDollars: boolean) {
     guaranteedIncome: value(retRow, guaranteed),
     replacement,
     savingsRate: earned > 0 ? saved / earned : 0,
+    finalAge: rows[rows.length - 1].age,
     finalReal: entry.metrics.finalPortfolioReal,
     finalNominal: entry.metrics.finalPortfolio,
   };
@@ -93,7 +94,7 @@ interface DragProps {
 }
 
 function PathCard({ entry, index, baseline, shown, lastShown, drag }: { entry: any; index: number; baseline: boolean; shown: boolean; lastShown: boolean; drag: DragProps }) {
-  const { realDollars, results } = useAppState();
+  const { realDollars, results, profile } = useAppState();
   const colorOf = usePathColor();
   const dollars = useDollars();
   const dispatch = useDispatch();
@@ -101,7 +102,7 @@ function PathCard({ entry, index, baseline, shown, lastShown, drag }: { entry: a
   const m = entry.metrics;
   const s = longTermStats(entry, realDollars);
   const hash8 = results?.inputHash?.slice(0, 8) ?? "";
-  const unit = realDollars ? "real 2026$" : "nominal";
+  const unit = realDollars ? `real ${planStartYear(profile)}$` : "nominal";
   return (
     <article
       className={`card path-card${shown ? "" : " path-hidden"}${drag.dragging ? " dragging" : ""}${drag.dropSide ? ` drop-${drag.dropSide}` : ""}`}
@@ -165,7 +166,7 @@ function PathCard({ entry, index, baseline, shown, lastShown, drag }: { entry: a
             <tr><td>Lifetime healthcare</td><td>{fmtMoney(dollars.metric(entry, "totalHealthcareCost"), true)}</td></tr>
             <tr><td>Employer match (lifetime)</td><td>{fmtMoney(dollars.metric(entry, "totalEmployerMatch"), true)}</td></tr>
             <tr><td>Pension paid (lifetime)</td><td>{fmtMoney(dollars.metric(entry, "lifetimePensionValue"), true)}</td></tr>
-            <tr><td>Net worth at 86</td><td>{fmtMoney(realDollars ? s.finalReal : s.finalNominal, true)}</td></tr>
+            <tr><td>Net worth at {s.finalAge}</td><td>{fmtMoney(realDollars ? s.finalReal : s.finalNominal, true)}</td></tr>
           </tbody>
         </table>
       )}

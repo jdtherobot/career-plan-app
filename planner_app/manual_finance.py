@@ -42,13 +42,11 @@ MANUAL_FINANCE_TEMPLATE: dict[str, list[dict[str, Any]]] = {
                 ("afrh", "AFRH (Armed Forces Retirement Home)"),
                 ("sgli_tsgli", "SGLI and T-SGLI"),
                 ("sgli_family_spouse", "SGLI Family / Spouse"),
-                ("tsp", "TSP"),
                 ("sdp", "SDP"),
                 ("partial_pay", "Partial Pay"),
                 ("advance_payments", "Advance Payments"),
                 ("montgomery_gi_bill", "Montgomery GI Bill"),
                 ("child_support_alimony_paid", "Child Support / Alimony Paid"),
-                ("k401", "401K"),
             ],
         },
         {
@@ -83,7 +81,6 @@ MANUAL_FINANCE_TEMPLATE: dict[str, list[dict[str, Any]]] = {
                 ("spouse_afrh", "AFRH (Armed Forces Retirement Home)"),
                 ("spouse_sgli_tsgli", "SGLI and T-SGLI"),
                 ("spouse_sgli_family_spouse", "SGLI Family / Spouse"),
-                ("spouse_tsp", "TSP"),
                 ("spouse_sdp", "SDP"),
                 ("spouse_partial_pay", "Partial Pay"),
                 ("spouse_advance_payments", "Advance Payments"),
@@ -229,7 +226,7 @@ MANUAL_FINANCE_TEMPLATE: dict[str, list[dict[str, Any]]] = {
         },
         {
             "id": "contributions",
-            "label": "Contributions",
+            "label": "Donations",
             "items": [
                 ("charities", "Charities"),
                 ("religious_donations", "Religious Donations"),
@@ -254,23 +251,35 @@ MANUAL_FINANCE_TEMPLATE: dict[str, list[dict[str, Any]]] = {
     ],
     "assets": [
         {
-            "id": "savings",
-            "label": "Savings",
+            "id": "investment_accounts",
+            "label": "Investment accounts",
             "items": [
-                ("cash_on_hand", "Cash on Hand"),
+                ("tsp", "TSP"),
+                ("k401_403b", "401(k) / 403(b)"),
+                ("ira_pensions", "Roth IRA"),
+                ("traditional_ira", "Traditional IRA"),
+                ("stocks_bonds", "Brokerage"),
+            ],
+        },
+        {
+            "id": "savings",
+            "label": "Cash & savings",
+            "items": [
                 ("checking_accounts", "Checking Accounts"),
                 ("savings_accounts", "Savings Accounts"),
                 ("emergency_savings", "Emergency Savings"),
-                ("tsp", "TSP"),
-                ("certificates_of_deposit", "Certificates of Deposit (CDs)"),
-                ("cash_value_life_insurance", "Cash Value of Life Insurance"),
-                ("us_savings_bonds", "U.S. Savings Bonds"),
+                ("cash_on_hand", "Cash on Hand"),
                 ("money_market_accounts", "Money Market Accounts"),
-                ("mutual_funds", "Mutual Funds"),
-                ("stocks_bonds", "Stocks / Bonds"),
+                ("certificates_of_deposit", "Certificates of Deposit (CDs)"),
+            ],
+        },
+        {
+            "id": "other_assets",
+            "label": "Other assets",
+            "items": [
+                ("us_savings_bonds", "U.S. Savings Bonds"),
+                ("cash_value_life_insurance", "Cash Value of Life Insurance"),
                 ("college_funds", "College Funds"),
-                ("k401_403b", "401(k) / 403(b)"),
-                ("ira_pensions", "IRA / Pensions"),
             ],
         },
         {
@@ -334,7 +343,9 @@ SECTION_UI_DEFAULTS: dict[tuple[str, str], dict[str, str]] = {
     ("expenses", "contributions"): {"displayMode": "visible_when_empty"},
     ("expenses", "gifts"): {"displayMode": "visible_when_empty"},
     ("expenses", "miscellaneous"): {"displayMode": "visible_when_empty"},
+    ("assets", "investment_accounts"): {"displayMode": "visible_when_empty"},
     ("assets", "savings"): {"displayMode": "visible_when_empty"},
+    ("assets", "other_assets"): {"displayMode": "visible_when_empty"},
     ("assets", "real_estate"): {"displayMode": "visible_when_empty"},
     ("assets", "personal_property"): {"displayMode": "visible_when_empty"},
     ("debts", "housing_creditors"): {"displayMode": "visible_when_empty"},
@@ -347,7 +358,6 @@ ITEM_UI_DEFAULTS: dict[tuple[str, str, str], dict[str, str]] = {
     ("income", "service_member_income", "rental_home_income"): {"entryMode": "manual_only", "displayMode": "visible_when_empty"},
     ("income", "service_member_income", "child_support_alimony_income"): {"entryMode": "manual_only", "displayMode": "visible_when_empty"},
     ("income", "service_member_deductions", "child_support_alimony_paid"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
-    ("income", "service_member_deductions", "k401"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
     ("income", "spouse_income", "monthly_pay"): {"entryMode": "manual_only", "displayMode": "visible_when_empty"},
     ("income", "spouse_income", "spouse_rental_home_income"): {"entryMode": "manual_only", "displayMode": "visible_when_empty"},
     ("income", "spouse_income", "spouse_child_support_alimony_income"): {"entryMode": "manual_only", "displayMode": "visible_when_empty"},
@@ -356,7 +366,6 @@ ITEM_UI_DEFAULTS: dict[tuple[str, str, str], dict[str, str]] = {
     ("income", "spouse_deductions", "spouse_fica_social_security"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
     ("income", "spouse_deductions", "spouse_fica_medicare"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
     ("income", "spouse_deductions", "spouse_state_income_tax"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
-    ("income", "spouse_deductions", "spouse_tsp"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
     ("income", "spouse_deductions", "spouse_child_support_alimony_paid"): {"entryMode": "manual_only", "displayMode": "show_only_if_used"},
 }
 
@@ -378,9 +387,9 @@ LEGACY_EXPENSE_SECTION_MAP = {
 LEGACY_ASSET_TARGET_MAP = {
     "asset_checking": ("savings", "checking_accounts"),
     "asset_savings": ("savings", "savings_accounts"),
-    "asset_tsp": ("savings", "tsp"),
-    "asset_roth_ira": ("savings", "ira_pensions"),
-    "asset_brokerage": ("savings", "stocks_bonds"),
+    "asset_tsp": ("investment_accounts", "tsp"),
+    "asset_roth_ira": ("investment_accounts", "ira_pensions"),
+    "asset_brokerage": ("investment_accounts", "stocks_bonds"),
     "asset_vehicle": ("personal_property", "vehicles_motorcycles_boats"),
 }
 

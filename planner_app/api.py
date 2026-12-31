@@ -21,8 +21,10 @@ from .migration_v2 import migrate_legacy_scenarios
 from .reference_data import REFERENCE_DOMAINS, hydrate_military_reference_domains
 from .reference_v2 import merge_v2_reference_domains
 from .schema_v2 import ScenarioV2, validate_scenario
+from .savings import DEFAULT_SAVINGS_PLAN
 from .seed_data import (
     MANUAL_CASHFLOW_SEED,
+    DEFAULT_PROFILE,
     PLANNER_PROFILE,
     REFERENCE_TABLES,
     SCENARIO_SEEDS,
@@ -41,9 +43,9 @@ def default_payload() -> dict[str, Any]:
     """Seed payload: planner profile, migrated V2 scenarios, manual finance."""
     scenarios = migrate_legacy_scenarios(SCENARIO_SEEDS, PLANNER_PROFILE, REFERENCE_TABLES)
     return {
-        "plannerProfile": PLANNER_PROFILE,
+        "plannerProfile": copy.deepcopy(DEFAULT_PROFILE),
         "scenarios": [scenario.to_dict() for scenario in scenarios],
-        "manualInputs": MANUAL_CASHFLOW_SEED,
+        "manualInputs": {**copy.deepcopy(MANUAL_CASHFLOW_SEED), "savingsPlan": copy.deepcopy(DEFAULT_SAVINGS_PLAN)},
         "baselineId": scenarios[0].id if scenarios else None,
     }
 
@@ -65,7 +67,7 @@ def bootstrap_data() -> dict[str, Any]:
         hydrate_military_reference_domains(REFERENCE_DOMAINS, PLANNER_PROFILE)
     )
     return {
-        "plannerProfile": PLANNER_PROFILE,
+        "plannerProfile": copy.deepcopy(DEFAULT_PROFILE),
         "referenceDomains": domains,
         "referenceTables": REFERENCE_TABLES,
         "defaults": default_payload(),

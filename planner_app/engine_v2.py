@@ -141,6 +141,7 @@ from .engine import (  # reuse legacy building blocks that remain correct
     _value,
 )
 from .manual_finance import flatten_manual_finance_group
+from .savings import LINE_TO_ACCOUNT, add_contribution_lines, contribution_limits, resolve_savings_plan
 from .models import YearProjection
 from .reference_data import REFERENCE_DOMAINS, hydrate_military_reference_domains
 from .reference_v2 import merge_v2_reference_domains
@@ -266,6 +267,7 @@ def _blended_expense_breakdown(
     cost_profile: dict | None,
     growth: dict[str, float],
     year_index: int,
+    plan_index: int,
     override_total_monthly: float | None,
     post_service: bool,
 ) -> dict[str, float]:
@@ -298,7 +300,12 @@ def _blended_expense_breakdown(
 
     total_monthly = sum(monthly.values()) or 1.0
     scale = (override_total_monthly / total_monthly) if override_total_monthly is not None else 1.0
-    return {key: _value(amount * scale * 12, growth.get(key, 0.025), year_index) for key, amount in monthly.items()}
+    # Researched location costs are 2026 prices; typed amounts are current at the plan's start.
+    return {
+        key: _value(amount * scale * 12, growth.get(key, 0.025),
+                    year_index if has_location_data and location[key] > 0 else plan_index)
+        for key, amount in monthly.items()
+    }
 
 
 def _segment_tax_profile(segment: YearSegment, domains: dict, salary_annualized: float) -> dict:
@@ -374,24 +381,6 @@ def _segment_healthcare(segment: YearSegment, domains: dict, age: int, calendar_
     profile_id = "marketplace_gap_year" if segment.activity_type in ("gap", "retire") else "civilian_employer_plan"
     profile = _domain_lookup(domains, "healthcare_profiles", profile_id) or {}
     return _profile_cost(profile, calendar_year, family, people), profile_id
-
-
-def _contribution_policy_id(activity_type: str) -> str:
-    if activity_type == "active_duty":
-        return "military_retirement_contribution"
-    if activity_type in ("tech_career", "research_career"):
-        return "civilian_retirement_contribution"
-    return "phd_retirement_contribution"
-
-
-def _account_for_destination(destination_id: str | None) -> str:
-    if destination_id == "tsp":
-        return "tspRoth"
-    if destination_id == "401k":
-        return "trad401k"
-    if destination_id == "roth_ira":
-        return "rothIra"
-    return "brokerage"
 
 
 def _ss_annual(scenario: ScenarioV2, domains: dict, age: int, auto_monthly: float | None = None,
@@ -542,6 +531,9 @@ def project_scenario_v2(
 
     base_year = int(planner_profile["baseYear"])
     start_age = int(planner_profile["startAge"])
+    # Balances are as of the start of this year. Earlier years are history: they
+    # shape pay, stations and Social Security but aren't projected again.
+    plan_start = max(int(planner_profile.get("planStartYear") or base_year), base_year)
     projection_years = int(planner_profile["projectionYears"])
     default_location = planner_profile.get("defaultLocationId", "sacramento_ca")
 
@@ -551,7 +543,7 @@ def project_scenario_v2(
 
     growth_policy = _domain_lookup(domains, "investment_policies", "portfolio_growth_core") or {}
     return_rate = float(growth_policy.get("annualReturnRate", 0.07))
-    surplus_rate = float(growth_policy.get("surplusInvestmentRate", 0.2))
+    savings_plan = resolve_savings_plan(manual_inputs)
     withdrawal_rate = float(growth_policy.get("withdrawalRate", 0.04))
     inflation = _rule(domains, "inflation_general_default", default=0.025)
     # VA compensation and military retired pay get the same statutory COLA as
@@ -562,15 +554,17 @@ def project_scenario_v2(
     gi_months_total = int(_rule(domains, "gi_bill_usage_default", field="valueNumber", default=36))
 
     # --- Opening account ledger from Manual Finance assets --------------------
+    def held(*item_ids: str) -> float:
+        return sum(_manual_asset_amount_any(asset_inputs, [item_id]) for item_id in item_ids)
+
     accounts = {
-        "cash": (
-            _manual_asset_amount_any(asset_inputs, ["asset_checking", "checking_accounts"])
-            + _manual_asset_amount_any(asset_inputs, ["asset_savings", "savings_accounts"])
-        ),
-        "brokerage": _manual_asset_amount_any(asset_inputs, ["asset_brokerage", "stocks_bonds"]),
-        "rothIra": _manual_asset_amount_any(asset_inputs, ["asset_roth_ira", "ira_pensions"]),
-        "tspRoth": _manual_asset_amount_any(asset_inputs, ["asset_tsp", "tsp"]),
-        "trad401k": 0.0,
+        "cash": held("asset_checking", "checking_accounts", "asset_savings", "savings_accounts",
+                     "emergency_savings", "cash_on_hand", "money_market_accounts", "certificates_of_deposit"),
+        # mutual_funds: plans saved before assets were listed by account.
+        "brokerage": held("asset_brokerage", "stocks_bonds", "mutual_funds"),
+        "rothIra": held("asset_roth_ira", "ira_pensions"),
+        "tspRoth": held("asset_tsp", "tsp"),
+        "trad401k": held("k401_403b", "traditional_ira"),
     }
     brokerage_basis = accounts["brokerage"]
     cash_floor = accounts["cash"]  # preserve the starting reserve as the floor
@@ -618,6 +612,8 @@ def project_scenario_v2(
     for year_index in range(projection_years):
         calendar_year = base_year + year_index
         age = start_age + year_index
+        # Years since the amounts you typed (budget, savings, balances) were current.
+        plan_index = max(calendar_year - plan_start, 0)
         segments = resolve_year_segments(scenario, planner_profile, year_index)
         lead = dominant_segment(segments)
 
@@ -791,7 +787,7 @@ def project_scenario_v2(
             # post-service blocks use the location's researched costs.
             uses_location_costs = seg.activity_type != "active_duty" or (seg.station_index or 0) > 0
             seg_expenses = _blended_expense_breakdown(
-                expense_inputs, cost_profile, category_growth, year_index,
+                expense_inputs, cost_profile, category_growth, year_index, plan_index,
                 float(override_living_monthly) if override_living_monthly is not None else None,
                 post_service=uses_location_costs,
             )
@@ -853,14 +849,6 @@ def project_scenario_v2(
                     move_in.status = "covered"
                     move_in.note("Move-in costs (fees, appliances, hookups) reimbursed by MIHA — nets to $0.")
 
-            # Contributions for this segment.
-            policy = _domain_lookup(domains, "investment_policies", _contribution_policy_id(seg.activity_type)) or {}
-            contribution = float(policy.get("annualContribution", 0) or 0) * f
-            if seg.activity_type == "retire":
-                contribution = 0.0
-            account_key = _account_for_destination(policy.get("destinationId"))
-            contributions_by_account[account_key] += contribution
-
             segments_meta.append({
                 "blockId": seg.block_id, "type": seg.block_type, "months": seg.months,
                 "phaseLabel": seg.phase_label, "activityType": seg.activity_type,
@@ -873,8 +861,15 @@ def project_scenario_v2(
             # Entered in today's (base-year) dollars; grows like its category.
             key = _category_field_map().get(item["category"], item["category"])
             hh_growth = category_growth.get(key, category_growth["miscellaneous"])
-            year_lines.add(item["id"], item["monthly"] * 12.0 * (1 + hh_growth) ** year_index, 12.0)
+            year_lines.add(item["id"], item["monthly"] * 12.0 * (1 + hh_growth) ** plan_index, 12.0)
             household_categories[item["id"]] = item
+
+        # Planned contributions, one line per account (editable per year).
+        add_contribution_lines(
+            year_lines, segments, savings_plan,
+            contribution_limits(domains, calendar_year, age, inflation),
+            growth=(1 + inflation) ** plan_index,
+        )
 
         weight = sum(w for w, _, _ in rate_samples) or 1.0
         fallback_tax = (
@@ -908,7 +903,9 @@ def project_scenario_v2(
                 expense_breakdown_total[category] += value
                 living += value
                 continue
-            if definition["kind"] == "income":
+            if definition["kind"] == "saving":
+                contributions_by_account[LINE_TO_ACCOUNT[line_id]] += value
+            elif definition["kind"] == "income":
                 income_breakdown[definition["breakdown"]] = income_breakdown.get(definition["breakdown"], 0.0) + value
                 if definition.get("taxable"):
                     gross += value
@@ -926,6 +923,8 @@ def project_scenario_v2(
         covered_earnings[calendar_year] = (
             final_lines.get("basePay", {}).get("value", 0.0) + final_lines.get("salary", {}).get("value", 0.0)
         )
+        if calendar_year < plan_start:
+            continue
         if (scenario.retirement.ss_mode == "auto" and ss_estimate is None
                 and age >= int(scenario.retirement.ss_claim_age)):
             ss_estimate = monthly_at_claim(
@@ -934,7 +933,7 @@ def project_scenario_v2(
             )
         # Social Security (independent of blocks once claimed).
         ss_annual = _ss_annual(
-            scenario, domains, age, (ss_estimate or {}).get("monthlyAtClaim"), years_from_today=year_index,
+            scenario, domains, age, (ss_estimate or {}).get("monthlyAtClaim"), years_from_today=plan_index,
         ) if post_exit else 0.0
         if ss_annual > 0:
             ss_taxable = _ss_taxable_portion(ss_annual, gross, domains)
@@ -956,7 +955,11 @@ def project_scenario_v2(
         retirement_contributions = sum(contributions_by_account.values())
         taxes = federal_tax + state_tax
         net_cash_flow = gross + tax_free - taxes - healthcare - living - retirement_contributions
-        surplus_invested = max(net_cash_flow, 0.0) * surplus_rate
+        # Whatever is left is kept: it tops cash up to the target, then goes to the brokerage.
+        cash_target = savings_plan["cashTarget"] * (1 + inflation) ** plan_index
+        leftover = max(net_cash_flow, 0.0)
+        leftover_to_cash = min(leftover, max(cash_target - accounts["cash"], 0.0))
+        surplus_invested = leftover - leftover_to_cash
 
         # --- Ledger update ---------------------------------------------------
         growth_by_account = {key: (accounts[key] * return_rate if key != "cash" else 0.0) for key in accounts}
@@ -965,6 +968,7 @@ def project_scenario_v2(
         for key, value in contributions_by_account.items():
             accounts[key] += value
         accounts["trad401k"] += employer_match
+        accounts["cash"] += leftover_to_cash
         accounts["brokerage"] += surplus_invested
         brokerage_basis += surplus_invested
 
@@ -1036,6 +1040,13 @@ def project_scenario_v2(
                 withdrawals["trad401k"] += take
                 withdrawals["taxesOnWithdrawals"] += take * trad_rate
 
+        # Cash above the target (e.g. a large opening balance) moves to the brokerage.
+        excess_cash = accounts["cash"] - cash_target
+        if excess_cash > 0:
+            accounts["cash"] -= excess_cash
+            accounts["brokerage"] += excess_cash
+            brokerage_basis += excess_cash
+
         portfolio = sum(accounts.values())
         totals["gross"] += gross
         totals["taxFree"] += tax_free
@@ -1045,7 +1056,7 @@ def project_scenario_v2(
         totals["match"] += employer_match
         totals["pensionPaid"] += income_breakdown["pension"]
 
-        real_factor = 1.0 / ((1 + inflation) ** year_index)
+        real_factor = 1.0 / ((1 + inflation) ** plan_index)
         expense_breakdown_total["healthcareProgramCost"] = healthcare
         expense_breakdown_total["livingExpensesTotal"] = living
 
@@ -1075,10 +1086,11 @@ def project_scenario_v2(
                                "totalTaxes": taxes + withdrawals["taxesOnWithdrawals"]},
                 savings_breakdown={"retirementSavings": retirement_contributions,
                                    "surplusInvested": surplus_invested,
+                                   "leftoverToCash": leftover_to_cash,
                                    "employerMatch": employer_match},
                 investment_breakdown={"contributions": {**contributions_by_account,
                                                         "employerMatch": employer_match,
-                                                        "totalContributions": retirement_contributions + surplus_invested + employer_match},
+                                                        "totalContributions": retirement_contributions + surplus_invested + leftover_to_cash + employer_match},
                                       "growth": {"assumedReturnRate": return_rate,
                                                  "portfolioGrowth": sum(growth_by_account.values())}},
                 portfolio_breakdown={"accounts": dict(accounts),
@@ -1101,11 +1113,14 @@ def project_scenario_v2(
 
     milestone_rows = []
     for milestone in planner_profile.get("milestones", []):
-        idx = int(milestone["yearIndex"])
+        # Age milestones follow the profile's age; the rest are dated from the base year.
+        label = str(milestone["label"])
+        idx = (int(float(label[4:])) - start_age) if label.startswith("Age ") else int(milestone["yearIndex"])
+        idx = max(idx - (plan_start - base_year), 0) if label == "Today" else idx - (plan_start - base_year)
         if 0 <= idx < len(rows):
             row = rows[idx]
             milestone_rows.append({
-                "label": milestone["label"], "yearIndex": idx, "calendarYear": row.calendar_year,
+                "label": label, "yearIndex": idx, "calendarYear": row.calendar_year,
                 "age": row.age, "portfolio": _round(row.portfolio),
                 "withdrawalAt4Pct": _round(row.portfolio * withdrawal_rate),
                 "portfolioReal": _round(row.portfolio * row.real_dollar_factor),
@@ -1143,7 +1158,7 @@ def _deflated_sum(rows: list[dict], getter) -> float:
 
 def real_lifetime_totals(rows: list[dict]) -> dict:
     """Lifetime totals in today's (base-year) dollars: each year's amount is
-    deflated before summing, so the 'Real 2026$' view and export can swap in
+    deflated before summing, so the 'Real $' view and export can swap in
     these for the nominal totals."""
     inc = lambda key: (lambda r: (r.get("incomeBreakdown") or {}).get(key, 0))  # noqa: E731
     final = rows[-1] if rows else {}

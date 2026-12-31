@@ -8,7 +8,7 @@ import { CHART_DEFS } from "../components/ChartsPanel";
 import { CompositionPanel } from "../components/CompositionPanel";
 import { Ribbon, RibbonScale } from "../components/Ribbon";
 import { longTermStats } from "../screens/Dashboard";
-import { fmtMoney, usePathColor, useAppState } from "../state/store";
+import { fmtMoney, usePathColor, planStartYear, useAppState } from "../state/store";
 
 function deflate(row: any, value: number, real: boolean): number {
   return real ? value * (row.realDollarFactor ?? 1) : value;
@@ -19,7 +19,8 @@ function deflate(row: any, value: number, real: boolean): number {
 function StaticPathCard({ entry, index, color, baseline, realDollars, hash8 }: any) {
   const m = entry.metrics;
   const s = longTermStats(entry, realDollars);
-  const unit = realDollars ? "real 2026$" : "nominal";
+  const { profile } = useAppState();
+  const unit = realDollars ? `real ${planStartYear(profile)}$` : "nominal";
   return (
     <article className="card">
       <h3>
@@ -61,8 +62,8 @@ function StaticPathCard({ entry, index, color, baseline, realDollars, hash8 }: a
           <tr><td>Lifetime healthcare</td><td>{fmtMoney(m.totalHealthcareCost, true)}</td></tr>
           <tr><td>Employer match (lifetime)</td><td>{fmtMoney(m.totalEmployerMatch, true)}</td></tr>
           <tr><td>Pension paid (lifetime)</td><td>{fmtMoney(m.lifetimePensionValue, true)}</td></tr>
-          <tr><td>Net worth at 86 (real)</td><td>{fmtMoney(s.finalReal, true)}</td></tr>
-          <tr><td>Net worth at 86 (nominal)</td><td>{fmtMoney(s.finalNominal, true)}</td></tr>
+          <tr><td>Net worth at {s.finalAge} (real)</td><td>{fmtMoney(s.finalReal, true)}</td></tr>
+          <tr><td>Net worth at {s.finalAge} (nominal)</td><td>{fmtMoney(s.finalNominal, true)}</td></tr>
         </tbody>
       </table>
       <span className="stencil">{`PATH.${String(index + 1).padStart(2, "0")} · ${hash8}`}</span>
@@ -102,14 +103,14 @@ const REPORT_COLUMNS: { label: string; value: (r: any) => any }[] = [
 export function ReportView({ generatedAt }: { generatedAt: string }) {
   const state = useAppState();
   const colorOf = usePathColor();
-  const { results, realDollars } = state;
+  const { results, profile, realDollars } = state;
   if (!results) return null;
 
   const scenarios: any[] = results.scenarios;
   const comparison = results.comparison;
   const baselineId = comparison.baselineScenarioId;
   const hash8 = results.inputHash?.slice(0, 8) ?? "";
-  const unit = realDollars ? "real 2026$" : "nominal";
+  const unit = realDollars ? `real ${planStartYear(profile)}$` : "nominal";
 
   const compareSeries = (metric: (row: any) => number): Series[] =>
     scenarios.map((entry) => ({

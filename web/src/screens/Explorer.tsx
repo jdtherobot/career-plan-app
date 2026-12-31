@@ -44,13 +44,14 @@ const COLUMN_SETS: Record<string, { key: string; label: string }[]> = {
     { key: "livingExpenses", label: "Living total" },
   ],
   Savings: [
-    { key: "retirementSavings", label: "Contributions" },
+    { key: "investmentBreakdown.contributions.tspRoth", label: "To TSP" },
+    { key: "investmentBreakdown.contributions.trad401k", label: "To 401(k)" },
     { key: "employerMatch", label: "Match" },
-    { key: "positiveSurplusInvested", label: "Surplus inv." },
-    { key: "accountBalances.tspRoth", label: "TSP (Roth)" },
-    { key: "accountBalances.rothIra", label: "Roth IRA" },
-    { key: "accountBalances.trad401k", label: "Trad 401k" },
-    { key: "accountBalances.brokerage", label: "Brokerage" },
+    { key: "investmentBreakdown.contributions.rothIra", label: "To Roth IRA" },
+    { key: "investmentBreakdown.contributions.brokerage", label: "To brokerage" },
+    { key: "retirementSavings", label: "Planned total" },
+    { key: "positiveSurplusInvested", label: "Leftover inv." },
+    { key: "savingsBreakdown.leftoverToCash", label: "Leftover cash" },
   ],
   Accounts: [
     { key: "accountBalances.cash", label: "Cash" },
@@ -73,7 +74,7 @@ const COLUMN_SETS: Record<string, { key: string; label: string }[]> = {
 };
 
 /* Every numeric column is money tied to this row's year, so it follows the
-   Real 2026$ / Nominal switch via the row's factor. */
+   Real / Nominal switch via the row's factor. */
 function cell(row: any, key: string, factor: number): string {
   const value = key.split(".").reduce((acc: any, part) => acc?.[part], row);
   if (value === null || value === undefined) return "—";
@@ -165,8 +166,8 @@ export function Explorer() {
         <h2>Projection Explorer</h2>
         <p>
           Every year, every number. Click a row for its full breakdown. Definitions: <strong>Net CF</strong> = total
-          income − taxes − healthcare − living expenses − retirement contributions (can be negative; 20% of any
-          positive Net CF is auto-invested as “surplus”). <strong>Living total</strong> = all living-expense
+          income − taxes − healthcare − living expenses − planned contributions to your accounts
+          (can be negative; anything positive tops up cash to your target, then goes to the brokerage). <strong>Living total</strong> = all living-expense
           categories, excluding healthcare and taxes. Amounts are in <strong>{dollars.unitLong}</strong> — switch at the top right.
         </p>
       </header>

@@ -99,7 +99,7 @@ export function YearDrawer({ lineId, initialPathId, onClose }: { lineId: string;
     return (entry?.projection ?? []).map((row: any) => {
       const line = row.lines?.[lineId];
       const months = line?.months ?? 0;
-      // Shown in the chosen basis (Real 2026$ or nominal). Storage is
+      // Shown in the chosen basis (real or nominal). Storage is
       // always nominal monthly, so edits convert back by this row's factor.
       const df = dollars.factor(row);
       const calcMonthly = months ? (line.calc / months) * df : 0;
@@ -155,7 +155,7 @@ export function YearDrawer({ lineId, initialPathId, onClose }: { lineId: string;
     const next = { ...overrides };
     for (const r of rows) {
       if (r.year < fromYear || !r.applies) continue;
-      // Same amount (or grown) in the shown basis: in Real 2026$ mode a flat
+      // Same amount (or grown) in the shown basis: in real mode a flat
       // fill keeps purchasing power, so the stored nominal amount rises.
       next[String(r.year)] = Math.round(((base * (1 + grow) ** (r.year - fromYear)) / r.df) * 100) / 100;
     }
@@ -248,7 +248,7 @@ export function YearDrawer({ lineId, initialPathId, onClose }: { lineId: string;
           <span>{editedCount ? `${editedCount} year${editedCount > 1 ? "s" : ""} edited` : "Showing calculated values — type in “Yours” to change a year"}</span>
           {editedCount > 0 && <span>lifetime change {lifetimeDelta >= 0 ? "+" : "−"}{fmtMoney(Math.abs(lifetimeDelta), true)}</span>}
           <div className="toggle unit-toggle" role="group" aria-label="Dollar basis" style={{ marginLeft: "auto" }}>
-            <button className={dollars.real ? "on" : ""} aria-pressed={dollars.real} onClick={() => dispatch({ type: "setRealDollars", value: true })}>Real 2026$</button>
+            <button className={dollars.real ? "on" : ""} aria-pressed={dollars.real} onClick={() => dispatch({ type: "setRealDollars", value: true })}>Real {dollars.year}$</button>
             <button className={!dollars.real ? "on" : ""} aria-pressed={!dollars.real} onClick={() => dispatch({ type: "setRealDollars", value: false })}>Nominal</button>
           </div>
           <div className="toggle unit-toggle" role="group" aria-label="Amounts per">

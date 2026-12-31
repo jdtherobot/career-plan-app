@@ -4,7 +4,7 @@
    a stacked bar per year; a category keeps its colour in both. */
 
 import { useState, type ReactNode } from "react";
-import { useAppState, NEGATIVE_COLORS, STACK_COLORS } from "../state/store";
+import { planStartYear, useAppState, NEGATIVE_COLORS, STACK_COLORS } from "../state/store";
 import { Bars, LineChart, StackedArea, type Series } from "./Chart";
 import {
   ACCOUNT_PARTS,
@@ -42,8 +42,8 @@ function ViewToggle({ view, onChange, lineLabel, label }: { view: View; onChange
 }
 
 export function CompositionPanel({ entry, allEntries }: { entry: any; allEntries?: any[] }) {
-  const { theme, realDollars } = useAppState();
-  const unit = realDollars ? "real 2026$" : "nominal";
+  const { theme, realDollars, profile } = useAppState();
+  const unit = realDollars ? `real ${planStartYear(profile)}$` : "nominal";
   const [views, setViews] = useState<Record<string, View>>({});
   const tip = (i: number) => phaseLabel(entry.projection[i]);
 
@@ -121,7 +121,7 @@ export function CompositionPanel({ entry, allEntries }: { entry: any; allEntries
     {
       id: "saved",
       title: "Savings put away",
-      sub: "Contributions + employer match + surplus invested",
+      sub: "Planned contributions by account + employer match + leftover cash",
       lineLabel: "Area",
       defaultView: "bars",
       line: () => <StackedArea series={series(SAVINGS_PARTS)} scaleAcross={across(SAVINGS_PARTS)} yLabel={`Saved/yr, ${unit}`} tipLabel={tip} />,

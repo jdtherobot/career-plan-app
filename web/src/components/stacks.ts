@@ -14,6 +14,7 @@ export interface StackPart {
 
 const C = STACK_COLORS;
 const ib = (r: any) => r.incomeBreakdown ?? {};
+export const contributionTo = (account: string) => (r: any): number => r.investmentBreakdown?.contributions?.[account] ?? 0;
 const wd = (r: any) => r.withdrawals ?? {};
 
 /* Every income source, kept separate so benefit timing is visible:
@@ -40,7 +41,7 @@ export const OUTFLOW_PARTS: StackPart[] = [
   { id: "taxes", name: "Taxes", color: C[0], hatch: true, metric: (r) => -r.taxes },
   { id: "health", name: "Healthcare", color: C[1], hatch: true, metric: (r) => -r.healthcareCost },
   { id: "living", name: "Living expenses", color: C[2], hatch: true, metric: (r) => -r.livingExpenses },
-  { id: "contrib", name: "Retirement contributions", color: C[3], hatch: true, metric: (r) => -r.retirementSavings },
+  { id: "contrib", name: "Saving & investing", color: C[3], hatch: true, metric: (r) => -r.retirementSavings },
 ];
 
 export const SPENDING_PARTS: StackPart[] = [
@@ -64,9 +65,14 @@ export const ACCOUNT_PARTS: StackPart[] = [
 ];
 
 export const SAVINGS_PARTS: StackPart[] = [
-  { id: "contrib", name: "Retirement contributions", color: C[0], metric: (r) => r.retirementSavings },
-  { id: "match", name: "Employer match", color: C[1], metric: (r) => r.employerMatch ?? 0 },
-  { id: "surplus", name: "Surplus invested", color: C[2], metric: (r) => r.positiveSurplusInvested },
+  // Accounts keep the colours they have in ACCOUNT_PARTS.
+  { id: "leftCash", name: "Leftover kept in cash", color: C[0], metric: (r) => r.savingsBreakdown?.leftoverToCash ?? 0 },
+  { id: "brokerage", name: "Brokerage", color: C[1], metric: contributionTo("brokerage") },
+  { id: "tsp", name: "TSP", color: C[2], metric: contributionTo("tspRoth") },
+  { id: "roth", name: "Roth IRA", color: C[3], metric: contributionTo("rothIra") },
+  { id: "401k", name: "401(k)", color: C[4], metric: contributionTo("trad401k") },
+  { id: "match", name: "Employer match", color: C[5], metric: (r) => r.employerMatch ?? 0 },
+  { id: "surplus", name: "Leftover invested", color: C[6], metric: (r) => r.positiveSurplusInvested },
 ];
 
 export const TAX_PARTS: StackPart[] = [
