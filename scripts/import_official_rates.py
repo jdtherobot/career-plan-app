@@ -49,7 +49,11 @@ BAH_GRADES = ["E-1", "E-2", "E-3", "E-4", "E-5", "E-6", "E-7", "E-8", "E-9",
 YOS_COLUMNS = ["<2", "2", "3", "4", "6", "8", "10", "12", "14", "16", "18",
                "20", "22", "24", "26", "28", "30", "32", "34", "36", "38", "40"]
 # Overseas planner stations -> DTMO COLA locality code.
-COLA_LOCALITIES = {"raf_alconbury_uk": "GB001"}
+COLA_LOCALITIES = {
+    "raf_alconbury_uk": "GB001", "raf_lakenheath_uk": "GB352", "yokota_ab_jp": "JP065", "misawa_ab_jp": "JP023",
+    "kadena_ab_jp": "JP027", "osan_ab_kr": "KR025", "kunsan_ab_kr": "KR070", "ramstein_ab_de": "DE700",
+    "spangdahlem_ab_de": "DE741",
+}
 
 
 def sha256(path: Path) -> str:
@@ -157,7 +161,9 @@ def import_cola() -> dict:
         country, locality, code, footnote, index, eff = (sheet.row_values(r) + [""] * 6)[:6]
         if code in COLA_LOCALITIES.values():
             indices[code] = {
-                "country": country, "locality": locality, "index": float(index),
+                "country": country, "locality": locality,
+                # DTMO prints "None" where no COLA is authorized: index 100 pays $0.
+                "index": 100.0 if str(index).strip() == "None" else float(index),
                 "effective": excel_date(float(eff)) if isinstance(eff, float) else str(eff),
                 "footnote": footnote,
             }

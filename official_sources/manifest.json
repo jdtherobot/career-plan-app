@@ -398,6 +398,60 @@
         "Nebraska tax on active-duty pay"
       ],
       "sha256": "67d6dd2968435c179b1c2a5772d47efb1ffcd0d3c0765fc219b164de860138c6"
+    },
+    {
+      "id": "oha-republished-2026-12",
+      "agency": "Defense Travel Management Office (DTMO) — republished",
+      "title": "OHA rent ceilings by grade, overseas bases (tables effective November–December 2026)",
+      "detail": "DTMO's site refuses automated access, so these figures were transcribed from sites that republish its tables. Partly verified: E-5 ceilings, utility and move-in allowances were compared across sites, and the UK utility (£831 × 75% = £623.25) and move-in (£502) figures match the official Alconbury result. Most other grades rest on one or two sites.",
+      "officialUrl": "https://www.travel.dod.mil/Allowances/Overseas-Housing-Allowance/",
+      "effective": "2026-12-16",
+      "retrieved": "2026-12-31",
+      "retrievedBy": "Transcribed from the sites named in the file",
+      "file": "oha_rent_ceilings_2026-12_republished.csv",
+      "sha256": "abd98c1565f2ac03028102d4ed4354c0f914f8faf53d2abb4f58a66b26713ae4",
+      "status": "reconstructed",
+      "values": [
+        {
+          "label": "Yokota AB, Japan · E-7",
+          "value": "JPY 180,000 without / 200,000 with dependents"
+        },
+        {
+          "label": "Misawa AB, Japan · E-7",
+          "value": "JPY 180,000 without / 200,000 with dependents"
+        },
+        {
+          "label": "Kadena AB, Okinawa, Japan · E-7",
+          "value": "JPY 315,000 without / 350,000 with dependents"
+        },
+        {
+          "label": "Osan AB, South Korea · E-7",
+          "value": "KRW 2,043,000 without / 2,270,000 with dependents"
+        },
+        {
+          "label": "Kunsan AB, South Korea · E-7",
+          "value": "KRW 1,575,000 without / 1,750,000 with dependents"
+        },
+        {
+          "label": "Ramstein AB, Germany · E-7",
+          "value": "EUR 1,575 without / 1,750 with dependents"
+        },
+        {
+          "label": "Spangdahlem AB, Germany · E-7",
+          "value": "EUR 1,530 without / 1,700 with dependents"
+        },
+        {
+          "label": "RAF Lakenheath / Mildenhall, UK · E-7",
+          "value": "GBP 1,738 without / 1,931 with dependents"
+        },
+        {
+          "label": "RAF Alconbury / Molesworth, UK · E-7",
+          "value": "GBP 1,665 without / 1,850 with dependents"
+        }
+      ],
+      "feeds": [
+        "OHA at overseas bases (rows marked 'republished')"
+      ]
     }
   ]
 }

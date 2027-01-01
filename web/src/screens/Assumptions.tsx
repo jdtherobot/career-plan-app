@@ -28,7 +28,7 @@ const DOMAIN_GROUPS: { title: string; note: string; domains: { id: string; label
   },
   {
     title: "Duty stations & overseas allowances",
-    note: "Official DTMO values only. OHA pays rent up to the rental allowance; UA is paid on top; MIHA once on arrival. Rows marked 'missing' pay $0 until you enter the figure from the DTMO OHA / COLA calculator — the planner never estimates them.",
+    note: "DTMO values only: 'official' rows come from a DTMO result, 'republished' rows from sites that copy DTMO's tables. OHA pays rent up to the rental allowance; UA is paid on top; MIHA once on arrival. Rows marked 'missing' pay $0 until you enter the figure from the DTMO OHA / COLA calculator — the planner never estimates them.",
     domains: [
       { id: "overseas_allowances", label: "Overseas stations (DTMO rate of exchange)", fields: ["roeLocalPerUsd", "roeEffective", "ratesEffective"] },
       { id: "oha_rates", label: "OHA by grade (local currency / mo)", fields: ["rentLocal", "uaLocal", "mihaLocal", "verificationStatus"] },

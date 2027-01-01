@@ -150,7 +150,9 @@ def station_allowances(
                 result["miha"] = (_value(oha, "mihaLocal") or 0.0) / roe * cost_factor
                 result["ohaCapOfficialLocal"] = rent_cap
                 result["projected"] = years_from_data > 0
-                result["source"] = f"DTMO, effective {station.get('ratesEffective')}; see Sources → Official documents"
+                republished = ", republished copy" if oha.get("verificationStatus") == "republished" else ""
+                result["source"] = (f"DTMO{republished}, effective {oha.get('ratesEffective') or station.get('ratesEffective')}; "
+                                    "see Sources → Official documents")
         return result
     if housing != "on_base":
         bah = bah_monthly(pay_data, location_id, grade, dependents)

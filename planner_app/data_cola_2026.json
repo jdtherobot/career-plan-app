@@ -8,6 +8,60 @@
       "index": 130.0,
       "effective": "2026-07-01",
       "note": "Alconbury includes Chicksands, Cottesmore, Leicester, Molesworth, RAF Henlow, and Wyton."
+    },
+    "raf_lakenheath_uk": {
+      "country": "United Kingdom",
+      "locality": "Lakenheath/Mildenhall (E)",
+      "index": 124.0,
+      "effective": "2026-07-01",
+      "note": "Lakenheath/Mildenhall includes RAF Honington, RAF Marham and RAF Wattisham."
+    },
+    "yokota_ab_jp": {
+      "country": "Japan",
+      "locality": "Yokota (TO)",
+      "index": 108.0,
+      "effective": "2026-11-01",
+      "note": "Abbreviations for Japanese Prefectures:  Aichi (AI), Aomori (AO), Chiba (CH), Fukuoka (FU), Gifu (GI), Hiroshima (HI), Hokkaido (HK), Hyogo (HY), Ibaraki (IB), Kanagawa (KA), Miyagi (MG), Miyazaki (MI), Nagasaki (NA), Okinawa (OK), Okayama (OY), Osaka (OS), Saitama (SA), Shizuoka (SH), Tokyo (TO), and Yamaguchi (YA)."
+    },
+    "misawa_ab_jp": {
+      "country": "Japan",
+      "locality": "Misawa (AO)",
+      "index": 100.0,
+      "effective": "2026-11-01",
+      "note": "Abbreviations for Japanese Prefectures:  Aichi (AI), Aomori (AO), Chiba (CH), Fukuoka (FU), Gifu (GI), Hiroshima (HI), Hokkaido (HK), Hyogo (HY), Ibaraki (IB), Kanagawa (KA), Miyagi (MG), Miyazaki (MI), Nagasaki (NA), Okinawa (OK), Okayama (OY), Osaka (OS), Saitama (SA), Shizuoka (SH), Tokyo (TO), and Yamaguchi (YA)."
+    },
+    "kadena_ab_jp": {
+      "country": "Japan",
+      "locality": "Okinawa (OK)",
+      "index": 102.0,
+      "effective": "2026-11-01",
+      "note": "Abbreviations for Japanese Prefectures:  Aichi (AI), Aomori (AO), Chiba (CH), Fukuoka (FU), Gifu (GI), Hiroshima (HI), Hokkaido (HK), Hyogo (HY), Ibaraki (IB), Kanagawa (KA), Miyagi (MG), Miyazaki (MI), Nagasaki (NA), Okinawa (OK), Okayama (OY), Osaka (OS), Saitama (SA), Shizuoka (SH), Tokyo (TO), and Yamaguchi (YA)."
+    },
+    "osan_ab_kr": {
+      "country": "Korea, South",
+      "locality": "Osan AB (incl Camp Humphreys)",
+      "index": 118.0,
+      "effective": "2026-11-01"
+    },
+    "kunsan_ab_kr": {
+      "country": "Korea, South",
+      "locality": "Kunsan AB",
+      "index": 108.0,
+      "effective": "2026-11-01"
+    },
+    "ramstein_ab_de": {
+      "country": "Germany",
+      "locality": "Kaiserslautern Military Community (Incl Bann, Einsidlerhof, Kaiserslautern, Landstuhl, Miesau,Pirmasens, Ramstein, Ruppertsweiler, Sembach and Zweibruchen) (RP)",
+      "index": 126.0,
+      "effective": "2026-11-01",
+      "note": "Abbreviations for German States:  Baden-Wuertemberg (BW), Bavaria (B), Hesse (H), Lower Saxony (LS), North Rhine Westphalia (NRW), Other Saxony (OS), Rhineland Palantinate (RP), Saarland (S), and Schleswig Holstein (SH)."
+    },
+    "spangdahlem_ab_de": {
+      "country": "Germany",
+      "locality": "Spangdahlem (RP)",
+      "index": 122.0,
+      "effective": "2026-11-01",
+      "note": "Abbreviations for German States:  Baden-Wuertemberg (BW), Bavaria (B), Hesse (H), Lower Saxony (LS), North Rhine Westphalia (NRW), Other Saxony (OS), Rhineland Palantinate (RP), Saarland (S), and Schleswig Holstein (SH)."
     }
   },
   "spendableIncomeFile": "dtmo_cola_spendable_income_2026-02-01.pdf",
