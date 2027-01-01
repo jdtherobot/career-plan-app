@@ -1,0 +1,14 @@
+# OHA rent ceilings WITH dependents, local currency per month, enlisted grades.
+# DTMO's site refuses automated access, so these were transcribed 2026-12-31 from sites that republish DTMO's tables.
+# Without dependents = 90% of the ceiling and 75% of the utility allowance (DoD FMR Vol. 7A ch. 26, paras 6.2.2.2 and 6.3.1); MIHA unreduced.
+# Blank = not found; stays "missing" in the planner.
+station_id,label,dtmo_locality,cola_code,currency,local_per_usd,roe_effective,rates_effective,ua_with_deps,miha,E1_E4,E5,E6,E7,E8,E9,source_title,source_url
+yokota_ab_jp,"Yokota AB, Japan",JAPAN - YOKOTA (TO) - JP065,JP065,JPY,152.696,2026-11-16,2026-11-16,112012,65477,200000,200000,200000,200000,200000,255556,Mil-Multiplier (republishes DTMO table),https://milmultiplier.com/overseas/jp065.html
+misawa_ab_jp,"Misawa AB, Japan",JAPAN - MISAWA (AO) - JP023,JP023,JPY,152.696,2026-11-16,2026-11-16,112012,65477,200000,200000,200000,200000,200000,222222,Mil-Multiplier (republishes DTMO table),https://milmultiplier.com/overseas/jp023.html
+kadena_ab_jp,"Kadena AB, Okinawa, Japan",JAPAN - OKINAWA (OK) - JP027,JP027,JPY,152.696,2026-11-16,2026-11-16,112012,65477,277778,300000,350000,350000,350000,400000,PCS Calculator (republishes DTMO table),https://www.pcscalculator.net/oha-rates/japan
+osan_ab_kr,"Osan AB, South Korea",KOREA - OSAN AB (INCL CAMP HUMPHREYS) - KR025,KR025,KRW,1279.2244,2026-12-16,2026-12-16,1068238,386676,1777778,1888889,2270000,2270000,2270000,2700000,Military Toolkit (republishes DTMO table),https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab
+kunsan_ab_kr,"Kunsan AB, South Korea",KOREA - KUNSAN AB - KR070,KR070,KRW,1279.2244,2026-12-16,2026-12-16,1068238,386676,1200000,1640000,1750000,1750000,1750000,1750000,MyBaseGuide (republishes DTMO table),https://mybaseguide.com/base/kunsan-ab/overseas-pay
+ramstein_ab_de,"Ramstein AB, Germany",GERMANY - KAISERSLAUTERN MILITARY COMMUNITY (RP) - DE700,DE700,EUR,0.9079,2026-12-16,2026-11-01,999,665,1500,1600,1750,1750,1750,2150,Mil-Multiplier (republishes DTMO table),https://milmultiplier.com/overseas/de700.html
+spangdahlem_ab_de,"Spangdahlem AB, Germany",GERMANY - SPANGDAHLEM (RP) - DE741,DE741,EUR,0.9079,2026-12-16,2026-12-16,999,665,,1500,,1700,1700,1950,Mil-Multiplier (republishes DTMO table),https://milmultiplier.com/overseas/de741.html
+raf_lakenheath_uk,"RAF Lakenheath / Mildenhall, UK",UNITED KINGDOM - LAKENHEATH/MILDENHALL (E) - GB352,GB352,GBP,0.7582,2026-12-16,2026-12-01,831,502,1389,1685,1931,1931,1931,2350,Military Toolkit base guide (republishes DTMO table),https://www.militarytoolkit.com/base-guides/lakenheath
+raf_alconbury_uk,"RAF Alconbury / Molesworth, UK",UNITED KINGDOM - ALCONBURY (INCL WYTON) (E) - GB001,GB001,GBP,0.7239,2026-07-01,2026-12-16,831,502,1500,1550,1850,1850,1850,2200,PCS Calculator (republishes DTMO table),https://www.pcscalculator.net/bases/raf-alconbury

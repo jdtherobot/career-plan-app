@@ -410,7 +410,7 @@ def _apply_overseas_research(merged: dict[str, list[dict[str, Any]]]) -> None:
             "roeLocalPerUsd": float(entry.get("roeLocalPerUsd") or 1.0),
             "roeEffective": entry.get("roeEffective"),
             "ratesEffective": entry.get("ratesEffective"),
-            "verificationStatus": "official",
+            "verificationStatus": entry.get("status", "official"),
             "notes": entry.get("notes", ""),
             "sourceLabel": source.get("title", "DTMO"),
             "sourceUrl": source.get("url", ""),
@@ -426,7 +426,9 @@ def _apply_overseas_research(merged: dict[str, list[dict[str, Any]]]) -> None:
                 "verificationStatus": row.get("status", "missing"),
                 "verifiedOn": row.get("verifiedOn"),
                 "notes": row.get("verifiedBy", "No official DTMO value loaded — enter it from the DTMO OHA calculator."),
-                "sourceLabel": source.get("title", ""), "sourceUrl": source.get("url", ""),
+                "ratesEffective": row.get("ratesEffective") or entry.get("ratesEffective"),
+                "sourceLabel": row.get("sourceTitle") or source.get("title", ""),
+                "sourceUrl": row.get("sourceUrl") or source.get("url", ""),
             })
         for row in entry.get("cola") or []:
             dep = "with" if row.get("dependents") else "without"
@@ -458,6 +460,16 @@ def _apply_overseas_research(merged: dict[str, list[dict[str, Any]]]) -> None:
         for deps, income in enumerate(band["spendableIncome"]):
             row[f"spendable{deps}Dependents"] = income
         spendable_rows.append(row)
+    # Bases without researched living costs still need to be selectable; their
+    # non-housing costs fall back to the member's own budget.
+    locations = list(merged.get("locations", []))
+    known = {loc["id"] for loc in locations}
+    for station in stations:
+        if station["id"] not in known:
+            country = {"GBP": "GB", "JPY": "JP", "KRW": "KR", "EUR": "DE"}[station["currency"]]
+            locations.append({"id": station["id"], "label": station["label"], "countryCode": country,
+                              "regionType": "military_base_overseas"})
+    merged["locations"] = locations
     merged["overseas_allowances"] = stations
     merged["oha_rates"] = oha_rows
     merged["overseas_cola"] = cola_rows

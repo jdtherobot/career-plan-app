@@ -75,9 +75,9 @@ class StationTimelineTest(unittest.TestCase):
         self.assertAlmostEqual(line(rows[2026], "housing"), full, delta=1)
 
     def test_missing_oha_holds_rent_and_oha_at_zero_and_flags_it(self) -> None:
-        stations = [{"id": "a", "locationId": "raf_alconbury_uk", "durationMonths": None, "housing": "off_base"}]
+        stations = [{"id": "a", "locationId": "spangdahlem_ab_de", "durationMonths": None, "housing": "off_base"}]
         p = payload(stations, exit_year=2027)
-        p["plannerProfile"]["serviceProfile"]["dependents"] = True  # E-7 with deps: not loaded
+        p["plannerProfile"]["serviceProfile"]["payGrade"] = "E-6"  # not loaded for Spangdahlem
         rows = rows_of(p)
         self.assertEqual(line(rows[2026], "oha"), 0.0)
         self.assertEqual(line(rows[2026], "housing"), 0.0)
@@ -145,14 +145,39 @@ class OfficialDtmoRatesTest(unittest.TestCase):
         self.assertAlmostEqual(rows[2026]["lines"]["moveIn"]["value"], rows[2026]["lines"]["miha"]["value"], delta=0.01)
         self.assertNotIn("miha", rows[2027]["lines"])
 
-    def test_grade_without_official_rate_is_flagged_not_estimated(self) -> None:
-        stations = [{"id": "a", "locationId": "raf_alconbury_uk", "durationMonths": None, "housing": "off_base"}]
+    def test_grade_without_rate_is_flagged_not_estimated(self) -> None:
+        stations = [{"id": "a", "locationId": "spangdahlem_ab_de", "durationMonths": None, "housing": "off_base"}]
         p = payload(stations, exit_year=2027)
-        p["plannerProfile"]["serviceProfile"]["dependents"] = True  # E-7 WITH dependents: not loaded yet
+        p["plannerProfile"]["serviceProfile"]["payGrade"] = "E-6"  # Spangdahlem E-6: not found, so not loaded
         rows = rows_of(p)
         self.assertEqual(rows[2026]["lines"]["oha"]["value"], 0.0)
         self.assertEqual(rows[2026]["lines"]["oha"]["status"], "missing_official_rate")
         self.assertNotIn("ua", rows[2026]["lines"])
+
+    def test_every_overseas_base_pays_oha_for_senior_nco_grades(self) -> None:
+        # E-7 without / with dependents, local currency per month.
+        expected = {
+            "yokota_ab_jp": (180000, 200000), "misawa_ab_jp": (180000, 200000), "kadena_ab_jp": (315000, 350000),
+            "osan_ab_kr": (2043000, 2270000), "kunsan_ab_kr": (1575000, 1750000), "ramstein_ab_de": (1575, 1750),
+            "spangdahlem_ab_de": (1530, 1700), "raf_lakenheath_uk": (1737.9, 1931), "raf_alconbury_uk": (1627.2, 1850),
+        }
+        for base, caps in expected.items():
+            for grade in ("E-7", "E-8", "E-9"):
+                for dependents in (False, True):
+                    with self.subTest(base=base, grade=grade, dependents=dependents):
+                        p = payload([{"id": "a", "locationId": base, "durationMonths": None, "housing": "off_base"}], exit_year=2027)
+                        p["plannerProfile"]["serviceProfile"].update({"payGrade": grade, "dependents": dependents})
+                        lines = rows_of(p)[2026]["lines"]
+                        self.assertNotEqual(lines["oha"].get("status"), "missing_official_rate")
+                        self.assertNotEqual(lines.get("cola", {}).get("status"), "missing_official_rate")
+                        self.assertGreater(lines["ua"]["value"], 0)
+                        self.assertAlmostEqual(lines["oha"]["value"], lines["housing"]["value"], delta=1)
+                        if grade == "E-7":
+                            self.assertIn(f"{caps[dependents]:,.2f}", " ".join(lines["oha"]["notes"]))
+
+    def test_no_cola_where_dtmo_lists_none(self) -> None:
+        p = payload([{"id": "a", "locationId": "misawa_ab_jp", "durationMonths": None, "housing": "off_base"}], exit_year=2027)
+        self.assertEqual(rows_of(p)[2026]["lines"].get("cola", {}).get("value", 0), 0)
 
     def test_dependent_not_living_with_you_keeps_single_oha(self) -> None:
         """A dependent from 2034 who doesn't live with you: E-7 without-dependents
@@ -171,8 +196,8 @@ class OfficialDtmoRatesTest(unittest.TestCase):
         member = {"id": "d", "name": "Dependent", "dependent": True, "fromYear": 2034, "livesWithYou": True, "costs": []}
         rows = rows_of(payload(stations, exit_year=2034, profile_patch={"household": [member]}))
         self.assertNotEqual(rows[2033]["lines"]["oha"].get("status"), "missing_official_rate")
-        self.assertEqual(rows[2034]["lines"]["oha"]["status"], "missing_official_rate")
-        self.assertTrue(any("E-7 with dependents" in n for n in rows[2034]["lines"]["oha"]["notes"]))
+        self.assertIn("GBP 1,627.20", " ".join(rows[2033]["lines"]["oha"]["notes"]))
+        self.assertIn("GBP 1,850.00", " ".join(rows[2034]["lines"]["oha"]["notes"]))
 
     def test_oha_override_fills_a_missing_row(self) -> None:
         stations = [{"id": "a", "locationId": "raf_alconbury_uk", "durationMonths": None, "housing": "off_base"}]

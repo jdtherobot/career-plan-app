@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-11-25",
-  "policy": "Military allowances are official DTMO values only. A grade/dependency row without an official value is 'missing' and pays $0 with a warning \u2014 never an estimate.",
+  "policy": "Military allowances are DTMO values: 'official' rows come from a DTMO result supplied by the owner, 'republished' rows from sites that copy DTMO's tables. Anything else is 'missing' and pays $0 with a warning \u2014 never an estimate.",
   "stations": {
     "raf_alconbury_uk": {
       "label": "RAF Alconbury / Molesworth, UK",
@@ -15,98 +15,158 @@
         {
           "grade": "E-1",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1350.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-1",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1500.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-2",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1350.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-2",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1500.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-3",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1350.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-3",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1500.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-4",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1350.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-4",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1500.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-5",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1395.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-5",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1550.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-6",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1665.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-6",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1850.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-7",
@@ -126,42 +186,67 @@
         {
           "grade": "E-7",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1850.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-8",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1665.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-8",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1850.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-9",
           "dependents": false,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 1980.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         },
         {
           "grade": "E-9",
           "dependents": true,
-          "rentLocal": null,
-          "uaLocal": null,
-          "mihaLocal": null,
-          "status": "missing"
+          "rentLocal": 2200.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/bases/raf-alconbury"
         }
       ],
       "cola": [
@@ -280,6 +365,2860 @@
         {
           "title": "DTMO Overseas Housing Allowance calculator \u2014 Alconbury (E) GB001, pay period 2026-11-16",
           "url": "https://www.travel.dod.mil/Allowances/Overseas-Housing-Allowance/"
+        }
+      ]
+    },
+    "yokota_ab_jp": {
+      "label": "Yokota AB, Japan",
+      "dtmoLocality": "JAPAN - YOKOTA (TO) - JP065",
+      "currency": "JPY",
+      "roeLocalPerUsd": 152.696,
+      "roeEffective": "2026-11-16",
+      "ratesEffective": "2026-11-16",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 230000.4,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 255556.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp065.html"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "Mil-Multiplier (republishes DTMO table)",
+          "url": "https://milmultiplier.com/overseas/jp065.html"
+        }
+      ]
+    },
+    "misawa_ab_jp": {
+      "label": "Misawa AB, Japan",
+      "dtmoLocality": "JAPAN - MISAWA (AO) - JP023",
+      "currency": "JPY",
+      "roeLocalPerUsd": 152.696,
+      "roeEffective": "2026-11-16",
+      "ratesEffective": "2026-11-16",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 180000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 200000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 199999.8,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 222222.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/jp023.html"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "Mil-Multiplier (republishes DTMO table)",
+          "url": "https://milmultiplier.com/overseas/jp023.html"
+        }
+      ]
+    },
+    "kadena_ab_jp": {
+      "label": "Kadena AB, Okinawa, Japan",
+      "dtmoLocality": "JAPAN - OKINAWA (OK) - JP027",
+      "currency": "JPY",
+      "roeLocalPerUsd": 152.696,
+      "roeEffective": "2026-11-16",
+      "ratesEffective": "2026-11-16",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 250000.2,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 277778.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 250000.2,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 277778.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 250000.2,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 277778.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 250000.2,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 277778.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 270000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 300000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 315000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 350000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 315000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 350000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 315000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 350000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 360000.0,
+          "uaLocal": 84009.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 400000.0,
+          "uaLocal": 112012.0,
+          "mihaLocal": 65477.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by PCS Calculator, effective 2026-11-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "PCS Calculator (republishes DTMO table)",
+          "sourceUrl": "https://www.pcscalculator.net/oha-rates/japan"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "PCS Calculator (republishes DTMO table)",
+          "url": "https://www.pcscalculator.net/oha-rates/japan"
+        }
+      ]
+    },
+    "osan_ab_kr": {
+      "label": "Osan AB, South Korea",
+      "dtmoLocality": "KOREA - OSAN AB (INCL CAMP HUMPHREYS) - KR025",
+      "currency": "KRW",
+      "roeLocalPerUsd": 1279.2244,
+      "roeEffective": "2026-12-16",
+      "ratesEffective": "2026-12-16",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 1600000.2,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 1777778.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 1600000.2,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 1777778.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 1600000.2,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 1777778.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 1600000.2,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 1777778.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 1700000.1,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 1888889.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 2043000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 2270000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 2043000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 2270000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 2043000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 2270000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 2430000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 2700000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "Military Toolkit (republishes DTMO table)",
+          "url": "https://www.militarytoolkit.com/oha-rates/south-korea/camp-humphreys-osan-ab"
+        }
+      ]
+    },
+    "kunsan_ab_kr": {
+      "label": "Kunsan AB, South Korea",
+      "dtmoLocality": "KOREA - KUNSAN AB - KR070",
+      "currency": "KRW",
+      "roeLocalPerUsd": 1279.2244,
+      "roeEffective": "2026-12-16",
+      "ratesEffective": "2026-12-16",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 1080000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 1200000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 1080000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 1200000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 1080000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 1200000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 1080000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 1200000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 1476000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 1640000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 1575000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 1750000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 1575000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 1750000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 1575000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 1750000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 1575000.0,
+          "uaLocal": 801178.5,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 1750000.0,
+          "uaLocal": 1068238.0,
+          "mihaLocal": 386676.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by MyBaseGuide, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "MyBaseGuide (republishes DTMO table)",
+          "sourceUrl": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "MyBaseGuide (republishes DTMO table)",
+          "url": "https://mybaseguide.com/base/kunsan-ab/overseas-pay"
+        }
+      ]
+    },
+    "ramstein_ab_de": {
+      "label": "Ramstein AB, Germany",
+      "dtmoLocality": "GERMANY - KAISERSLAUTERN MILITARY COMMUNITY (RP) - DE700",
+      "currency": "EUR",
+      "roeLocalPerUsd": 0.9079,
+      "roeEffective": "2026-12-16",
+      "ratesEffective": "2026-11-01",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 1350.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 1500.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 1350.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 1500.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 1350.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 1500.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 1350.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 1500.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 1440.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 1600.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 1575.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 1750.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 1575.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 1750.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 1575.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 1750.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 1935.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 2150.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-11-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-11-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de700.html"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "Mil-Multiplier (republishes DTMO table)",
+          "url": "https://milmultiplier.com/overseas/de700.html"
+        }
+      ]
+    },
+    "spangdahlem_ab_de": {
+      "label": "Spangdahlem AB, Germany",
+      "dtmoLocality": "GERMANY - SPANGDAHLEM (RP) - DE741",
+      "currency": "EUR",
+      "roeLocalPerUsd": 0.9079,
+      "roeEffective": "2026-12-16",
+      "ratesEffective": "2026-12-16",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 1350.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 1500.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": null,
+          "uaLocal": null,
+          "mihaLocal": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 1530.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 1700.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 1530.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 1700.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 1755.0,
+          "uaLocal": 749.25,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 1950.0,
+          "uaLocal": 999.0,
+          "mihaLocal": 665.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-16",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Mil-Multiplier, effective 2026-12-16. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Mil-Multiplier (republishes DTMO table)",
+          "sourceUrl": "https://milmultiplier.com/overseas/de741.html"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "Mil-Multiplier (republishes DTMO table)",
+          "url": "https://milmultiplier.com/overseas/de741.html"
+        }
+      ]
+    },
+    "raf_lakenheath_uk": {
+      "label": "RAF Lakenheath / Mildenhall, UK",
+      "dtmoLocality": "UNITED KINGDOM - LAKENHEATH/MILDENHALL (E) - GB352",
+      "currency": "GBP",
+      "roeLocalPerUsd": 0.7582,
+      "roeEffective": "2026-12-16",
+      "ratesEffective": "2026-12-01",
+      "status": "republished",
+      "oha": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "rentLocal": 1250.1,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "rentLocal": 1389.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "rentLocal": 1250.1,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "rentLocal": 1389.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "rentLocal": 1250.1,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "rentLocal": 1389.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "rentLocal": 1250.1,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "rentLocal": 1389.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "rentLocal": 1516.5,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "rentLocal": 1685.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "rentLocal": 1737.9,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "rentLocal": 1931.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "rentLocal": 1737.9,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "rentLocal": 1931.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "rentLocal": 1737.9,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "rentLocal": 1931.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "rentLocal": 2115.0,
+          "uaLocal": 623.25,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01; without dependents = 90% rent / 75% utility (FMR 7A ch. 26). Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "rentLocal": 2350.0,
+          "uaLocal": 831.0,
+          "mihaLocal": 502.0,
+          "status": "republished",
+          "ratesEffective": "2026-12-01",
+          "verifiedOn": "2026-12-31",
+          "verifiedBy": "DTMO table republished by Military Toolkit base guide, effective 2026-12-01. Confirm in the DTMO calculator before relying on it.",
+          "sourceTitle": "Military Toolkit base guide (republishes DTMO table)",
+          "sourceUrl": "https://www.militarytoolkit.com/base-guides/lakenheath"
+        }
+      ],
+      "cola": [
+        {
+          "grade": "E-1",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-1",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-2",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-3",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-4",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-5",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-6",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-7",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-8",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": false,
+          "monthlyUsd": null,
+          "status": "missing"
+        },
+        {
+          "grade": "E-9",
+          "dependents": true,
+          "monthlyUsd": null,
+          "status": "missing"
+        }
+      ],
+      "colaNote": "Computed from DTMO's index and spendable income tables; enter a monthly figure here to override.",
+      "notes": "No researched living costs for this base: the planner uses your own budget for food, transport, etc. there.",
+      "sources": [
+        {
+          "title": "Military Toolkit base guide (republishes DTMO table)",
+          "url": "https://www.militarytoolkit.com/base-guides/lakenheath"
         }
       ]
     }
